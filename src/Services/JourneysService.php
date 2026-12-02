@@ -55,7 +55,7 @@ final class JourneysService implements JourneysContract
     /**
      * @api
      *
-     * Creates a journey from a set of nodes, in draft state unless you pass a published state. Send nodes cannot be included until their templates exist.
+     * Creates a journey from a set of nodes, in draft state unless you pass a published state. The top-level `nodes` list needs exactly one trigger node and must end with an exit node (an early exit inside a branch path is fine). Don't send node ids: the server generates them, and a request that includes one is rejected. Send nodes can't be included until their templates exist, so create the journey, add its templates, then replace the journey with the send nodes.
      *
      * @param string $name Body param
      * @param list<mixed> $nodes Body param

@@ -48,7 +48,7 @@ interface TemplatesRawContract
     /**
      * @api
      *
-     * @param string $notificationID Notification template id
+     * @param string $notificationID Path param: Notification template id
      * @param array<string,mixed>|TemplateRetrieveParams $params
      * @param RequestOpts|null $requestOptions
      *

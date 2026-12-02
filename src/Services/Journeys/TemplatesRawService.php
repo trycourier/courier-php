@@ -103,10 +103,12 @@ final class TemplatesRawService implements TemplatesRawContract
     /**
      * @api
      *
-     * Returns a journey's own notification template with its name, brand, subscription topic, and content. Defaults to the published version.
+     * Returns a journey's own notification template with its name, brand, subscription topic, and content. Defaults to the published version. Pass `version: draft` for a template that was never published.
      *
-     * @param string $notificationID Notification template id
-     * @param array{templateID: string}|TemplateRetrieveParams $params
+     * @param string $notificationID Path param: Notification template id
+     * @param array{
+     *   templateID: string, version?: string
+     * }|TemplateRetrieveParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<JourneyTemplateGetResponse>
@@ -129,6 +131,7 @@ final class TemplatesRawService implements TemplatesRawContract
         return $this->client->request(
             method: 'get',
             path: ['journeys/%1$s/templates/%2$s', $templateID, $notificationID],
+            query: $parsed,
             options: $options,
             convert: JourneyTemplateGetResponse::class,
         );

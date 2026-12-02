@@ -53,8 +53,9 @@ interface TemplatesContract
     /**
      * @api
      *
-     * @param string $notificationID Notification template id
-     * @param string $templateID Journey id
+     * @param string $notificationID Path param: Notification template id
+     * @param string $templateID Path param: Journey id
+     * @param string $version Query param: Version to retrieve. One of "draft", "published", or a version string like "v001". Defaults to "published", so a template that was never published needs "draft".
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -62,6 +63,7 @@ interface TemplatesContract
     public function retrieve(
         string $notificationID,
         string $templateID,
+        ?string $version = null,
         RequestOptions|array|null $requestOptions = null,
     ): JourneyTemplateGetResponse;
 

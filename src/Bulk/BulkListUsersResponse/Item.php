@@ -59,7 +59,11 @@ final class Item implements BaseModel
     #[Optional]
     public ?UserRecipient $to;
 
-    /** @var value-of<Status> $status */
+    /**
+     * Whether this user's message was handed to the send pipeline, not whether it was delivered. PENDING: not processed yet. ENQUEUED: the message was created, and this is final for the bulk record, so read delivery status from `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message couldn't be created.
+     *
+     * @var value-of<Status> $status
+     */
     #[Required(enum: Status::class)]
     public string $status;
 
@@ -179,6 +183,8 @@ final class Item implements BaseModel
     }
 
     /**
+     * Whether this user's message was handed to the send pipeline, not whether it was delivered. PENDING: not processed yet. ENQUEUED: the message was created, and this is final for the bulk record, so read delivery status from `GET /messages/{message_id}` with the user's `messageId`. ERROR: the message couldn't be created.
+     *
      * @param Status|value-of<Status> $status
      */
     public function withStatus(Status|string $status): self
