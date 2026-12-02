@@ -12,9 +12,11 @@ use Courier\Users\Tokens\TokenAddSingleParams\Tracking;
 use Courier\Users\Tokens\TokenGetResponse;
 use Courier\Users\Tokens\TokenListResponse;
 use Courier\Users\Tokens\TokenUpdateParams\Patch;
+use Courier\Users\Tokens\UserToken;
 
 /**
  * @phpstan-import-type PatchShape from \Courier\Users\Tokens\TokenUpdateParams\Patch
+ * @phpstan-import-type UserTokenShape from \Courier\Users\Tokens\UserToken
  * @phpstan-import-type DeviceShape from \Courier\Users\Tokens\TokenAddSingleParams\Device
  * @phpstan-import-type ExpiryDateShape from \Courier\Users\Tokens\TokenAddSingleParams\ExpiryDate
  * @phpstan-import-type TrackingShape from \Courier\Users\Tokens\TokenAddSingleParams\Tracking
@@ -86,13 +88,15 @@ interface TokensContract
      * @api
      *
      * @param string $userID The user's ID. This can be any uniquely identifiable string.
+     * @param list<UserToken|UserTokenShape> $tokens every device token the user should have after this call
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function addMultiple(
         string $userID,
-        RequestOptions|array|null $requestOptions = null
+        array $tokens,
+        RequestOptions|array|null $requestOptions = null,
     ): mixed;
 
     /**

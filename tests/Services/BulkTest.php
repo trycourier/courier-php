@@ -150,6 +150,60 @@ final class BulkTest extends TestCase
                 'content' => ['body' => 'body', 'title' => 'title'],
                 'data' => ['campaign' => 'bar'],
                 'locale' => ['foo' => ['foo' => 'bar']],
+                'message' => [
+                    'brandID' => 'brand_id',
+                    'channels' => [
+                        'foo' => [
+                            'brandID' => 'brand_id',
+                            'if' => 'if',
+                            'metadata' => [
+                                'utm' => [
+                                    'campaign' => 'campaign',
+                                    'content' => 'content',
+                                    'medium' => 'medium',
+                                    'source' => 'source',
+                                    'term' => 'term',
+                                ],
+                            ],
+                            'override' => ['foo' => 'bar'],
+                            'providers' => ['string'],
+                            'routingMethod' => 'all',
+                            'timeouts' => ['channel' => 0, 'provider' => 0],
+                        ],
+                    ],
+                    'content' => ['body' => 'body', 'title' => 'title'],
+                    'data' => ['foo' => 'bar'],
+                    'metadata' => [
+                        'event' => 'event',
+                        'tags' => ['string'],
+                        'traceID' => 'trace_id',
+                        'utm' => [
+                            'campaign' => 'campaign',
+                            'content' => 'content',
+                            'medium' => 'medium',
+                            'source' => 'source',
+                            'term' => 'term',
+                        ],
+                    ],
+                    'providers' => [
+                        'foo' => [
+                            'if' => 'if',
+                            'metadata' => [
+                                'utm' => [
+                                    'campaign' => 'campaign',
+                                    'content' => 'content',
+                                    'medium' => 'medium',
+                                    'source' => 'source',
+                                    'term' => 'term',
+                                ],
+                            ],
+                            'override' => ['foo' => 'bar'],
+                            'timeouts' => 0,
+                        ],
+                    ],
+                    'routing' => ['channels' => ['string'], 'method' => 'all'],
+                    'template' => 'template',
+                ],
                 'override' => ['foo' => 'bar'],
                 'template' => 'template',
             ],

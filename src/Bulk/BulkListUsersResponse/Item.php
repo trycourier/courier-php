@@ -51,7 +51,7 @@ final class Item implements BaseModel
     public ?array $profile;
 
     /**
-     * User ID (legacy field, use profile or to.user_id instead).
+     * The user's ID. With `message.event`, this is who the message goes to. With `message.message`, the message goes to `to`.
      */
     #[Optional(nullable: true)]
     public ?string $recipient;
@@ -157,7 +157,7 @@ final class Item implements BaseModel
     }
 
     /**
-     * User ID (legacy field, use profile or to.user_id instead).
+     * The user's ID. With `message.event`, this is who the message goes to. With `message.message`, the message goes to `to`.
      */
     public function withRecipient(?string $recipient): self
     {

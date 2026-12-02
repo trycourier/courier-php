@@ -147,7 +147,47 @@ final class TokensTest extends TestCase
             $this->markTestSkipped('Mock server tests are disabled');
         }
 
-        $result = $this->client->users->tokens->addMultiple('user_id');
+        $result = $this->client->users->tokens->addMultiple(
+            'user_id',
+            tokens: [['token' => 'token', 'providerKey' => 'firebase-fcm']]
+        );
+
+        // @phpstan-ignore-next-line method.alreadyNarrowedType
+        $this->assertNull($result);
+    }
+
+    #[Test]
+    public function testAddMultipleWithOptionalParams(): void
+    {
+        if (UnsupportedMockTests::$skip) {
+            $this->markTestSkipped('Mock server tests are disabled');
+        }
+
+        $result = $this->client->users->tokens->addMultiple(
+            'user_id',
+            tokens: [
+                [
+                    'token' => 'token',
+                    'providerKey' => 'firebase-fcm',
+                    'device' => [
+                        'adID' => 'ad_id',
+                        'appID' => 'app_id',
+                        'deviceID' => 'device_id',
+                        'manufacturer' => 'manufacturer',
+                        'model' => 'model',
+                        'platform' => 'platform',
+                    ],
+                    'expiryDate' => 'string',
+                    'properties' => (object) [],
+                    'tracking' => [
+                        'ip' => 'ip',
+                        'lat' => 'lat',
+                        'long' => 'long',
+                        'osVersion' => 'os_version',
+                    ],
+                ],
+            ],
+        );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
         $this->assertNull($result);

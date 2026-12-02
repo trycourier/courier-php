@@ -54,6 +54,7 @@ final class TranslationsRawService implements TranslationsRawContract
         return $this->client->request(
             method: 'get',
             path: ['translations/%1$s/%2$s', $domain, $locale],
+            headers: ['Accept' => 'text/plain'],
             options: $options,
             convert: 'string',
         );
@@ -91,6 +92,7 @@ final class TranslationsRawService implements TranslationsRawContract
         return $this->client->request(
             method: 'put',
             path: ['translations/%1$s/%2$s', $domain, $locale],
+            headers: ['Content-Type' => 'text/plain'],
             body: array_diff_key($body, array_flip(['domain'])),
             options: $options,
             convert: null,

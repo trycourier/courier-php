@@ -37,9 +37,7 @@ interface BulkContract
     /**
      * @api
      *
-     * @param InboundBulkMessage|InboundBulkMessageShape $message Bulk message definition. Supports two formats:
-     * - V1 format: Requires `event` field (event ID or notification ID)
-     * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`
+     * @param InboundBulkMessage|InboundBulkMessageShape $message The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

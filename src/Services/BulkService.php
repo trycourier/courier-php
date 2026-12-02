@@ -66,16 +66,9 @@ final class BulkService implements BulkContract
     /**
      * @api
      *
-     * Creates a new bulk job for sending messages to multiple recipients.
+     * Creates a bulk job that sends one message to many users. `{"message": {"event": "..."}}` sends the template an event maps to, to each user's `recipient`. To send a send-style message to each user's `to` instead, add `message.message` with a `template` or `content`: the job then ignores `message.event`, which is still required. Add users with `POST /bulk/{job_id}`, then start the job with `POST /bulk/{job_id}/run`.
      *
-     * **Required**: `message.event` (event ID or notification ID)
-     *
-     * **Optional (V2 format)**: `message.template` (notification ID) or `message.content` (Elemental content)
-     * can be provided to override the notification associated with the event.
-     *
-     * @param InboundBulkMessage|InboundBulkMessageShape $message Bulk message definition. Supports two formats:
-     * - V1 format: Requires `event` field (event ID or notification ID)
-     * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`
+     * @param InboundBulkMessage|InboundBulkMessageShape $message The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException

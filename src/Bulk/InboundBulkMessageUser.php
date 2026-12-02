@@ -47,15 +47,13 @@ final class InboundBulkMessageUser implements BaseModel
     public ?array $profile;
 
     /**
-     * User ID (legacy field, use profile or to.user_id instead).
+     * The user's ID. With `message.event`, this is who the message goes to. With `message.message`, the message goes to `to`.
      */
     #[Optional(nullable: true)]
     public ?string $recipient;
 
     /**
-     * Optional recipient information. Note: For email provider routing, use
-     * `profile.email` instead of `to.email`. The `to` field is primarily used
-     * for recipient identification and data merging.
+     * Who the message goes to with `message.message`. For email routing, put the address in `profile.email`, not `to.email`.
      */
     #[Optional(nullable: true)]
     public ?UserRecipient $to;
@@ -131,7 +129,7 @@ final class InboundBulkMessageUser implements BaseModel
     }
 
     /**
-     * User ID (legacy field, use profile or to.user_id instead).
+     * The user's ID. With `message.event`, this is who the message goes to. With `message.message`, the message goes to `to`.
      */
     public function withRecipient(?string $recipient): self
     {
@@ -142,9 +140,7 @@ final class InboundBulkMessageUser implements BaseModel
     }
 
     /**
-     * Optional recipient information. Note: For email provider routing, use
-     * `profile.email` instead of `to.email`. The `to` field is primarily used
-     * for recipient identification and data merging.
+     * Who the message goes to with `message.message`. For email routing, put the address in `profile.email`, not `to.email`.
      *
      * @param UserRecipient|UserRecipientShape|null $to
      */
