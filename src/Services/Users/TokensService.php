@@ -15,11 +15,13 @@ use Courier\Users\Tokens\TokenAddSingleParams\Tracking;
 use Courier\Users\Tokens\TokenGetResponse;
 use Courier\Users\Tokens\TokenListResponse;
 use Courier\Users\Tokens\TokenUpdateParams\Patch;
+use Courier\Users\Tokens\UserToken;
 
 /**
  * Register and manage the APNS and FCM device tokens Courier delivers push notifications to.
  *
  * @phpstan-import-type PatchShape from \Courier\Users\Tokens\TokenUpdateParams\Patch
+ * @phpstan-import-type UserTokenShape from \Courier\Users\Tokens\UserToken
  * @phpstan-import-type DeviceShape from \Courier\Users\Tokens\TokenAddSingleParams\Device
  * @phpstan-import-type ExpiryDateShape from \Courier\Users\Tokens\TokenAddSingleParams\ExpiryDate
  * @phpstan-import-type TrackingShape from \Courier\Users\Tokens\TokenAddSingleParams\Tracking
@@ -137,19 +139,23 @@ final class TokensService implements TokensContract
     /**
      * @api
      *
-     * Registers several device tokens for a user in one call, overwriting any stored token with a matching value.
+     * Replaces a user's device tokens with the list you send. Every stored token that isn't in the list is deleted. To add or update one token and keep the rest, use `PUT /users/{user_id}/tokens/{token}`.
      *
      * @param string $userID The user's ID. This can be any uniquely identifiable string.
+     * @param list<UserToken|UserTokenShape> $tokens every device token the user should have after this call
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function addMultiple(
         string $userID,
-        RequestOptions|array|null $requestOptions = null
+        array $tokens,
+        RequestOptions|array|null $requestOptions = null,
     ): mixed {
+        $params = Util::removeNulls(['tokens' => $tokens]);
+
         // @phpstan-ignore-next-line argument.type
-        $response = $this->raw->addMultiple($userID, requestOptions: $requestOptions);
+        $response = $this->raw->addMultiple($userID, params: $params, requestOptions: $requestOptions);
 
         return $response->parse();
     }

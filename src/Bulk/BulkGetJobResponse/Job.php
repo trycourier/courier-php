@@ -27,9 +27,7 @@ final class Job implements BaseModel
     use SdkModel;
 
     /**
-     * Bulk message definition. Supports two formats:
-     * - V1 format: Requires `event` field (event ID or notification ID)
-     * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`
+     * The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.
      */
     #[Required]
     public InboundBulkMessage $definition;
@@ -100,9 +98,7 @@ final class Job implements BaseModel
     }
 
     /**
-     * Bulk message definition. Supports two formats:
-     * - V1 format: Requires `event` field (event ID or notification ID)
-     * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`
+     * The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.
      *
      * @param InboundBulkMessage|InboundBulkMessageShape $definition
      */

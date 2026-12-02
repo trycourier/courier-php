@@ -7,6 +7,7 @@ namespace Courier\ServiceContracts\Users;
 use Courier\Core\Contracts\BaseResponse;
 use Courier\Core\Exceptions\APIException;
 use Courier\RequestOptions;
+use Courier\Users\Tokens\TokenAddMultipleParams;
 use Courier\Users\Tokens\TokenAddSingleParams;
 use Courier\Users\Tokens\TokenDeleteParams;
 use Courier\Users\Tokens\TokenGetResponse;
@@ -89,6 +90,7 @@ interface TokensRawContract
      * @api
      *
      * @param string $userID The user's ID. This can be any uniquely identifiable string.
+     * @param array<string,mixed>|TokenAddMultipleParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<mixed>
@@ -97,7 +99,8 @@ interface TokensRawContract
      */
     public function addMultiple(
         string $userID,
-        RequestOptions|array|null $requestOptions = null
+        array|TokenAddMultipleParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse;
 
     /**

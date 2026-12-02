@@ -11,8 +11,9 @@ use Courier\ElementalContent;
 use Courier\ElementalContentSugar;
 
 /**
- * Elemental content (optional, for V2 format). When provided, this will be used
- * instead of the notification associated with the `event` field.
+ * Ignored. To send Elemental content, put it in `message.content` instead of setting `event`.
+ *
+ * @deprecated
  *
  * @phpstan-import-type ElementalContentSugarShape from \Courier\ElementalContentSugar
  * @phpstan-import-type ElementalContentShape from \Courier\ElementalContent

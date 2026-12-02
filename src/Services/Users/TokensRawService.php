@@ -9,6 +9,7 @@ use Courier\Core\Contracts\BaseResponse;
 use Courier\Core\Exceptions\APIException;
 use Courier\RequestOptions;
 use Courier\ServiceContracts\Users\TokensRawContract;
+use Courier\Users\Tokens\TokenAddMultipleParams;
 use Courier\Users\Tokens\TokenAddSingleParams;
 use Courier\Users\Tokens\TokenAddSingleParams\Device;
 use Courier\Users\Tokens\TokenAddSingleParams\ProviderKey;
@@ -19,11 +20,13 @@ use Courier\Users\Tokens\TokenListResponse;
 use Courier\Users\Tokens\TokenRetrieveParams;
 use Courier\Users\Tokens\TokenUpdateParams;
 use Courier\Users\Tokens\TokenUpdateParams\Patch;
+use Courier\Users\Tokens\UserToken;
 
 /**
  * Register and manage the APNS and FCM device tokens Courier delivers push notifications to.
  *
  * @phpstan-import-type PatchShape from \Courier\Users\Tokens\TokenUpdateParams\Patch
+ * @phpstan-import-type UserTokenShape from \Courier\Users\Tokens\UserToken
  * @phpstan-import-type DeviceShape from \Courier\Users\Tokens\TokenAddSingleParams\Device
  * @phpstan-import-type ExpiryDateShape from \Courier\Users\Tokens\TokenAddSingleParams\ExpiryDate
  * @phpstan-import-type TrackingShape from \Courier\Users\Tokens\TokenAddSingleParams\Tracking
@@ -170,9 +173,12 @@ final class TokensRawService implements TokensRawContract
     /**
      * @api
      *
-     * Registers several device tokens for a user in one call, overwriting any stored token with a matching value.
+     * Replaces a user's device tokens with the list you send. Every stored token that isn't in the list is deleted. To add or update one token and keep the rest, use `PUT /users/{user_id}/tokens/{token}`.
      *
      * @param string $userID The user's ID. This can be any uniquely identifiable string.
+     * @param array{
+     *   tokens: list<UserToken|UserTokenShape>
+     * }|TokenAddMultipleParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<mixed>
@@ -181,13 +187,20 @@ final class TokensRawService implements TokensRawContract
      */
     public function addMultiple(
         string $userID,
-        RequestOptions|array|null $requestOptions = null
+        array|TokenAddMultipleParams $params,
+        RequestOptions|array|null $requestOptions = null,
     ): BaseResponse {
+        [$parsed, $options] = TokenAddMultipleParams::parseRequest(
+            $params,
+            $requestOptions,
+        );
+
         // @phpstan-ignore-next-line return.type
         return $this->client->request(
             method: 'put',
             path: ['users/%1$s/tokens', $userID],
-            options: $requestOptions,
+            body: (object) $parsed,
+            options: $options,
             convert: null,
         );
     }

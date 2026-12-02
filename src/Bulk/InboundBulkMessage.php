@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Courier\Bulk;
 
+use Courier\Bulk\InboundBulkMessage\Message;
 use Courier\Core\Attributes\Optional;
 use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
@@ -13,12 +14,11 @@ use Courier\ElementalContent;
 use Courier\ElementalContentSugar;
 
 /**
- * Bulk message definition. Supports two formats:
- * - V1 format: Requires `event` field (event ID or notification ID)
- * - V2 format: Optionally use `template` (notification ID) or `content` (Elemental content) in addition to `event`
+ * The message every user in the job gets. By default the job sends the template that `event` maps to, to each user's `recipient`. Set `message` instead to send a send-style message (a `template` or `content`) to each user's `to`. `event` is still required then, but ignored.
  *
  * @phpstan-import-type ContentVariants from \Courier\Bulk\InboundBulkMessage\Content
  * @phpstan-import-type ContentShape from \Courier\Bulk\InboundBulkMessage\Content
+ * @phpstan-import-type MessageShape from \Courier\Bulk\InboundBulkMessage\Message
  *
  * @phpstan-type InboundBulkMessageShape = array{
  *   event: string,
@@ -26,6 +26,7 @@ use Courier\ElementalContentSugar;
  *   content?: ContentShape|null,
  *   data?: array<string,mixed>|null,
  *   locale?: array<string,array<string,mixed>>|null,
+ *   message?: null|Message|MessageShape,
  *   override?: array<string,mixed>|null,
  *   template?: string|null,
  * }
@@ -36,9 +37,7 @@ final class InboundBulkMessage implements BaseModel
     use SdkModel;
 
     /**
-     * Event ID or Notification ID (required). Can be either a
-     * Notification ID (e.g., "FRH3QXM9E34W4RKP7MRC8NZ1T8V8") or a custom Event ID
-     * (e.g., "welcome-email") mapped to a notification.
+     * An event ID mapped to a template (for example `welcome-email`), or a template ID. Ignored when `message` is set.
      */
     #[Required]
     public string $event;
@@ -47,8 +46,9 @@ final class InboundBulkMessage implements BaseModel
     public ?string $brand;
 
     /**
-     * Elemental content (optional, for V2 format). When provided, this will be used
-     * instead of the notification associated with the `event` field.
+     * @deprecated
+     *
+     * Ignored. To send Elemental content, put it in `message.content` instead of setting `event`.
      *
      * @var ContentVariants|null $content
      */
@@ -63,13 +63,20 @@ final class InboundBulkMessage implements BaseModel
     #[Optional(map: new MapOf('mixed'), nullable: true)]
     public ?array $locale;
 
+    /**
+     * A send-style message to send to each user's `to`. When set, the job sends this and ignores `event`.
+     */
+    #[Optional]
+    public ?Message $message;
+
     /** @var array<string,mixed>|null $override */
     #[Optional(map: 'mixed', nullable: true)]
     public ?array $override;
 
     /**
-     * Notification ID or template ID (optional, for V2 format). When provided,
-     * this will be used instead of the notification associated with the `event` field.
+     * @deprecated
+     *
+     * Ignored. To send a template, put it in `message.template` instead of setting `event`.
      */
     #[Optional(nullable: true)]
     public ?string $template;
@@ -101,6 +108,7 @@ final class InboundBulkMessage implements BaseModel
      * @param ContentShape|null $content
      * @param array<string,mixed>|null $data
      * @param array<string,array<string,mixed>>|null $locale
+     * @param Message|MessageShape|null $message
      * @param array<string,mixed>|null $override
      */
     public static function with(
@@ -109,6 +117,7 @@ final class InboundBulkMessage implements BaseModel
         ElementalContentSugar|array|ElementalContent|null $content = null,
         ?array $data = null,
         ?array $locale = null,
+        Message|array|null $message = null,
         ?array $override = null,
         ?string $template = null,
     ): self {
@@ -120,6 +129,7 @@ final class InboundBulkMessage implements BaseModel
         null !== $content && $self['content'] = $content;
         null !== $data && $self['data'] = $data;
         null !== $locale && $self['locale'] = $locale;
+        null !== $message && $self['message'] = $message;
         null !== $override && $self['override'] = $override;
         null !== $template && $self['template'] = $template;
 
@@ -127,9 +137,7 @@ final class InboundBulkMessage implements BaseModel
     }
 
     /**
-     * Event ID or Notification ID (required). Can be either a
-     * Notification ID (e.g., "FRH3QXM9E34W4RKP7MRC8NZ1T8V8") or a custom Event ID
-     * (e.g., "welcome-email") mapped to a notification.
+     * An event ID mapped to a template (for example `welcome-email`), or a template ID. Ignored when `message` is set.
      */
     public function withEvent(string $event): self
     {
@@ -148,8 +156,7 @@ final class InboundBulkMessage implements BaseModel
     }
 
     /**
-     * Elemental content (optional, for V2 format). When provided, this will be used
-     * instead of the notification associated with the `event` field.
+     * Ignored. To send Elemental content, put it in `message.content` instead of setting `event`.
      *
      * @param ContentShape|null $content
      */
@@ -185,6 +192,19 @@ final class InboundBulkMessage implements BaseModel
     }
 
     /**
+     * A send-style message to send to each user's `to`. When set, the job sends this and ignores `event`.
+     *
+     * @param Message|MessageShape $message
+     */
+    public function withMessage(Message|array $message): self
+    {
+        $self = clone $this;
+        $self['message'] = $message;
+
+        return $self;
+    }
+
+    /**
      * @param array<string,mixed>|null $override
      */
     public function withOverride(?array $override): self
@@ -196,8 +216,7 @@ final class InboundBulkMessage implements BaseModel
     }
 
     /**
-     * Notification ID or template ID (optional, for V2 format). When provided,
-     * this will be used instead of the notification associated with the `event` field.
+     * Ignored. To send a template, put it in `message.template` instead of setting `event`.
      */
     public function withTemplate(?string $template): self
     {
