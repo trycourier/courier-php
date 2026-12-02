@@ -89,7 +89,7 @@ final class MessageListParams implements BaseModel
     public ?array $provider;
 
     /**
-     * A unique identifier representing the recipient associated with the requested profile.
+     * The recipient's user id or email address. Matches either.
      */
     #[Optional(nullable: true)]
     public ?string $recipient;
@@ -269,7 +269,7 @@ final class MessageListParams implements BaseModel
     }
 
     /**
-     * A unique identifier representing the recipient associated with the requested profile.
+     * The recipient's user id or email address. Matches either.
      */
     public function withRecipient(?string $recipient): self
     {

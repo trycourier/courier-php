@@ -91,10 +91,11 @@ final class TemplatesService implements TemplatesContract
     /**
      * @api
      *
-     * Returns a journey's own notification template with its name, brand, subscription topic, and content. Defaults to the published version.
+     * Returns a journey's own notification template with its name, brand, subscription topic, and content. Defaults to the published version. Pass `version: draft` for a template that was never published.
      *
-     * @param string $notificationID Notification template id
-     * @param string $templateID Journey id
+     * @param string $notificationID Path param: Notification template id
+     * @param string $templateID Path param: Journey id
+     * @param string $version Query param: Version to retrieve. One of "draft", "published", or a version string like "v001". Defaults to "published", so a template that was never published needs "draft".
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
@@ -102,9 +103,12 @@ final class TemplatesService implements TemplatesContract
     public function retrieve(
         string $notificationID,
         string $templateID,
+        ?string $version = null,
         RequestOptions|array|null $requestOptions = null,
     ): JourneyTemplateGetResponse {
-        $params = Util::removeNulls(['templateID' => $templateID]);
+        $params = Util::removeNulls(
+            ['templateID' => $templateID, 'version' => $version]
+        );
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->retrieve($notificationID, params: $params, requestOptions: $requestOptions);

@@ -42,7 +42,7 @@ final class PreferencesRawService implements PreferencesRawContract
     /**
      * @api
      *
-     * Returns a user's preference overrides with paging, one entry per subscription topic they have set a choice for.
+     * Returns every subscription topic for a user, with paging: the user's own choice where they have set one, and the topic's default otherwise.
      *
      * @param string $userID a unique identifier associated with the user whose preferences you wish to retrieve
      * @param array{tenantID?: string|null}|PreferenceRetrieveParams $params

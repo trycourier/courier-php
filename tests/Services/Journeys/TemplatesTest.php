@@ -146,7 +146,8 @@ final class TemplatesTest extends TestCase
 
         $result = $this->client->journeys->templates->retrieve(
             'x',
-            templateID: 'x'
+            templateID: 'x',
+            version: 'version'
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

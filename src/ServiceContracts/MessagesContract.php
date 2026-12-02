@@ -42,7 +42,7 @@ interface MessagesContract
      * @param string|null $messageID a unique identifier representing the message_id returned from either /send or /send/list
      * @param string|null $notification a unique identifier representing the notification that was used to send the event
      * @param list<string|null> $provider The key assocated to the provider you want to filter on. E.g., sendgrid, inbox, twilio, slack, msteams, etc. Allows multiple values to be set in query parameters.
-     * @param string|null $recipient a unique identifier representing the recipient associated with the requested profile
+     * @param string|null $recipient The recipient's user id or email address. Matches either.
      * @param list<string|null> $status An indicator of the current status of the message. Allows multiple values to be set in query parameters.
      * @param list<string|null> $tag A tag placed in the metadata.tags during a notification send. Allows multiple values to be set in query parameters.
      * @param string|null $tags A comma delimited list of 'tags'. Messages will be returned if they match any of the tags passed in.
