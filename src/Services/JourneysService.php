@@ -242,7 +242,7 @@ final class JourneysService implements JourneysContract
     /**
      * @api
      *
-     * Lists a journey's published versions, most recent first, so you have a version id to roll back to. Paged by cursor.
+     * Lists a journey's published versions, most recent first, so you have a version id to roll back to. Every version comes back in one page.
      *
      * @param string $templateID Journey id
      * @param RequestOpts|null $requestOptions

@@ -24,6 +24,9 @@ final class JourneyVersionItem implements BaseModel
     /** @use SdkModel<JourneyVersionItemShape> */
     use SdkModel;
 
+    /**
+     * When the journey was created, in epoch milliseconds. It's the same on every version, so use `published` for when this version went live.
+     */
     #[Required]
     public ?int $created;
 
@@ -33,9 +36,15 @@ final class JourneyVersionItem implements BaseModel
     #[Required]
     public string $name;
 
+    /**
+     * When this version was published, in epoch milliseconds.
+     */
     #[Required]
     public ?int $published;
 
+    /**
+     * The version id, such as `v2`. Pass it to publish to roll back to this version.
+     */
     #[Required]
     public string $version;
 
@@ -88,6 +97,9 @@ final class JourneyVersionItem implements BaseModel
         return $self;
     }
 
+    /**
+     * When the journey was created, in epoch milliseconds. It's the same on every version, so use `published` for when this version went live.
+     */
     public function withCreated(?int $created): self
     {
         $self = clone $this;
@@ -112,6 +124,9 @@ final class JourneyVersionItem implements BaseModel
         return $self;
     }
 
+    /**
+     * When this version was published, in epoch milliseconds.
+     */
     public function withPublished(?int $published): self
     {
         $self = clone $this;
@@ -120,6 +135,9 @@ final class JourneyVersionItem implements BaseModel
         return $self;
     }
 
+    /**
+     * The version id, such as `v2`. Pass it to publish to roll back to this version.
+     */
     public function withVersion(string $version): self
     {
         $self = clone $this;
