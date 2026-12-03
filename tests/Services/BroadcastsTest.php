@@ -171,7 +171,7 @@ final class BroadcastsTest extends TestCase
 
         $result = $this->client->broadcasts->putContent(
             'broadcastId',
-            content: ['elements' => [[], []]]
+            content: ['elements' => [[], []], 'version' => '2022-01-01'],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

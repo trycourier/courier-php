@@ -273,7 +273,7 @@ final class TemplatesTest extends TestCase
         $result = $this->client->journeys->templates->putContent(
             'x',
             templateID: 'x',
-            content: ['elements' => [[]]]
+            content: ['elements' => [[]], 'version' => '2022-01-01'],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

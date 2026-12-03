@@ -35,7 +35,7 @@ final class TemplatePutContentParams implements BaseModel
     public string $templateID;
 
     /**
-     * Elemental content payload. The server defaults `version` when omitted.
+     * Elemental content payload. It replaces the template's draft content.
      */
     #[Required]
     public Content $content;
@@ -99,7 +99,7 @@ final class TemplatePutContentParams implements BaseModel
     }
 
     /**
-     * Elemental content payload. The server defaults `version` when omitted.
+     * Elemental content payload. It replaces the template's draft content.
      *
      * @param Content|ContentShape $content
      */
