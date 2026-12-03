@@ -122,7 +122,7 @@ interface BroadcastsContract
      * @api
      *
      * @param string $broadcastID the broadcast whose content you want to replace
-     * @param Content|ContentShape $content Elemental content payload. The server defaults `version` when omitted.
+     * @param Content|ContentShape $content Elemental content payload. It replaces the template's draft content.
      * @param NotificationTemplateState|value-of<NotificationTemplateState> $state Template state. Defaults to `DRAFT`.
      * @param RequestOpts|null $requestOptions
      *

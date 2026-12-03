@@ -234,7 +234,7 @@ final class TemplatesService implements TemplatesContract
      *
      * @param string $notificationID Path param: Notification template id
      * @param string $templateID Path param: Journey id
-     * @param Content|ContentShape $content Body param: Elemental content payload. The server defaults `version` when omitted.
+     * @param Content|ContentShape $content Body param: Elemental content payload. It replaces the template's draft content.
      * @param NotificationTemplateState|value-of<NotificationTemplateState> $state Body param: Template state. Defaults to `DRAFT`.
      * @param RequestOpts|null $requestOptions
      *

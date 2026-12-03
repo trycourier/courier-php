@@ -223,7 +223,7 @@ final class NotificationsTest extends TestCase
 
         $result = $this->client->notifications->putContent(
             'id',
-            content: ['elements' => [[]]]
+            content: ['elements' => [[]], 'version' => '2022-01-01']
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

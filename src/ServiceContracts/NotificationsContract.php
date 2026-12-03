@@ -155,7 +155,7 @@ interface NotificationsContract
      * @api
      *
      * @param string $id notification template ID (`nt_` prefix)
-     * @param Content|ContentShape $content Elemental content payload. The server defaults `version` when omitted.
+     * @param Content|ContentShape $content Elemental content payload. It replaces the template's draft content.
      * @param NotificationTemplateState|value-of<NotificationTemplateState> $state Template state. Defaults to `DRAFT`.
      * @param RequestOpts|null $requestOptions
      *
