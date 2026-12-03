@@ -13,7 +13,7 @@ use Courier\Notifications\NotificationGetMetricsParams\Granularity;
 /**
  * Fetch the delivery funnel for one Notification Template as a time series — sent, delivered, opened, clicked, errors, and undeliverable — broken out per provider and channel inside each bucket. Sum the entries in a bucket for its totals; there is no bucket-level total.
  *
- * Choose the window absolutely with `start` and `end`, or relatively with `lookback` (an ISO 8601 duration). `start` and `end` take precedence when both are supplied, and a request carrying neither defaults to `lookback=P30D`. The window is snapped outwards onto the `granularity` grid so every bucket it overlaps is returned whole, and the snapped boundaries come back as `start` and `end` — align a chart on those rather than on what was requested. Every boundary is UTC; there is no timezone support.
+ * Choose the window absolutely with `start` and `end`, or relatively with `lookback` (an ISO 8601 duration), not both: a request carrying a `lookback` and a `start`/`end` pair returns `400`. A request carrying neither uses the last 30 days (`lookback=P30D`). The window is snapped outwards onto the `granularity` grid so every bucket it overlaps is returned whole, and the snapped boundaries come back as `start` and `end` — align a chart on those rather than on what was requested. Every boundary is UTC; there is no timezone support.
  *
  * Every bucket in the window is returned, including the quiet ones, whose `data` array is empty, so a series is directly plottable with no gap filling client-side. An unknown template id returns `200` with an all-empty series rather than `404`, and messages sent without a Notification Template never appear here.
  *
@@ -49,7 +49,7 @@ final class NotificationGetMetricsParams implements BaseModel
     public ?string $granularity;
 
     /**
-     * The length of the window, counted back from now, as an ISO 8601 duration (`P30D`, `P12W`, `PT12H`). Defaults to `P30D`, and is ignored when `start` and `end` are supplied. A malformed or non-positive duration returns `400`.
+     * The length of the window, counted back from now, as an ISO 8601 duration (`P30D`, `P12W`, `PT12H`). Leave it out when you send `start` and `end`: combining them returns `400`. With none of the three, the window is the last 30 days. A malformed or non-positive duration returns `400`.
      */
     #[Optional]
     public ?string $lookback;
@@ -113,7 +113,7 @@ final class NotificationGetMetricsParams implements BaseModel
     }
 
     /**
-     * The length of the window, counted back from now, as an ISO 8601 duration (`P30D`, `P12W`, `PT12H`). Defaults to `P30D`, and is ignored when `start` and `end` are supplied. A malformed or non-positive duration returns `400`.
+     * The length of the window, counted back from now, as an ISO 8601 duration (`P30D`, `P12W`, `PT12H`). Leave it out when you send `start` and `end`: combining them returns `400`. With none of the three, the window is the last 30 days. A malformed or non-positive duration returns `400`.
      */
     public function withLookback(string $lookback): self
     {
