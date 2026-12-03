@@ -16,7 +16,7 @@ interface VersionsContract
     /**
      * @api
      *
-     * @param string $version Version of the template to retrieve. Accepts "latest", "published", or a version string, which is "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z"). Copy one from the `version` field that listing or reading the tenant's templates returns.
+     * @param string $version Version of the template to retrieve: "latest", "published" (also "v0"), or a version string, which is "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z"), as returned when you create, replace or publish the template.
      * @param string $tenantID id of the tenant for which to retrieve the template
      * @param string $templateID id of the template to be retrieved
      * @param RequestOpts|null $requestOptions

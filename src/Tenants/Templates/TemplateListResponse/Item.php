@@ -51,7 +51,7 @@ final class Item implements BaseModel
     public string $updatedAt;
 
     /**
-     * The version of the template: "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
+     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      */
     #[Required]
     public string $version;
@@ -166,7 +166,7 @@ final class Item implements BaseModel
     }
 
     /**
-     * The version of the template: "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
+     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      */
     public function withVersion(string $version): self
     {
