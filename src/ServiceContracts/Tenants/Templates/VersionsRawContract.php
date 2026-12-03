@@ -18,7 +18,7 @@ interface VersionsRawContract
     /**
      * @api
      *
-     * @param string $version Version of the template to retrieve. Accepts "latest", "published", or a specific version string (e.g., "v1", "v2").
+     * @param string $version Version of the template to retrieve. Accepts "latest", "published", or a version string, which is "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z"). Copy one from the `version` field that listing or reading the tenant's templates returns.
      * @param array<string,mixed>|VersionRetrieveParams $params
      * @param RequestOpts|null $requestOptions
      *
