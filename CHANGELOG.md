@@ -1,5 +1,19 @@
 # Changelog
 
+## [8.4.2](https://github.com/trycourier/courier-php/compare/v8.4.1...v8.4.2) (2026-12-03)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#198](https://github.com/trycourier/courier-php/issues/198)) ([4a9c675](https://github.com/trycourier/courier-php/commit/4a9c675c4ca6898e890824c8efa3d153ea94eed5))
+
+
+### Documentation
+
+* **api:** say profile preferences are the legacy store and a replace keeps them [C-22760] ([#201](https://github.com/trycourier/courier-php/issues/201)) ([d7cf430](https://github.com/trycourier/courier-php/commit/d7cf430b10742769d71ed8112c2ebd82fbc00b60))
+* **api:** say replaces start from the draft and rollbacks replace it; real tenant template versions [C-22756] ([#200](https://github.com/trycourier/courier-php/issues/200)) ([2bfe2bf](https://github.com/trycourier/courier-php/commit/2bfe2bf7814753f56695fed7cd4fc417cebff27d))
+* **api:** say template name and tags aren't versioned, and tenant template reads report v0 [C-22756] ([#202](https://github.com/trycourier/courier-php/issues/202)) ([a69dab9](https://github.com/trycourier/courier-php/commit/a69dab9991f5ba1b33ec28f0a580c15378cfd603))
+
 ## [8.4.1](https://github.com/trycourier/courier-php/compare/v8.4.0...v8.4.1) (2026-12-03)
 
 
