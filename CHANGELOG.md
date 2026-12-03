@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.4.3](https://github.com/trycourier/courier-php/compare/v8.4.2...v8.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** metrics take lookback or start/end, not both, and lookback has no default ([#205](https://github.com/trycourier/courier-php/issues/205)) ([d011c9d](https://github.com/trycourier/courier-php/commit/d011c9dc0abdeb83f3f8f810eaebcb69a5dc9cc5))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#203](https://github.com/trycourier/courier-php/issues/203)) ([b933a8c](https://github.com/trycourier/courier-php/commit/b933a8cd1d9810259a06de08b42ff64a90194638))
+
 ## [8.4.2](https://github.com/trycourier/courier-php/compare/v8.4.1...v8.4.2) (2026-12-03)
 
 
