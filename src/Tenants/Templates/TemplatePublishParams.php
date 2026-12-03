@@ -29,7 +29,7 @@ final class TemplatePublishParams implements BaseModel
     public string $tenantID;
 
     /**
-     * The version of the template to publish (e.g., "v1", "v2", "latest"). If not provided, defaults to "latest".
+     * The version of the template to publish: "latest", or a version string, which is "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z"). If not provided, defaults to "latest".
      */
     #[Optional]
     public ?string $version;
@@ -78,7 +78,7 @@ final class TemplatePublishParams implements BaseModel
     }
 
     /**
-     * The version of the template to publish (e.g., "v1", "v2", "latest"). If not provided, defaults to "latest".
+     * The version of the template to publish: "latest", or a version string, which is "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z"). If not provided, defaults to "latest".
      */
     public function withVersion(string $version): self
     {

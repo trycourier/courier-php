@@ -12,7 +12,7 @@ use Courier\Core\Contracts\BaseModel;
 use Courier\Notifications\NotificationReplaceParams\State;
 
 /**
- * Replaces a notification template in full, so send every field rather than only the ones you want changed. Publish separately to make it live.
+ * Replaces a notification template in full, so send every field rather than only the ones you want changed. Publish separately to make it live. To edit, start from the draft (`GET /notifications/{id}?version=draft`), not the published version, or unpublished changes are lost.
  *
  * @see Courier\Services\NotificationsService::replace()
  *

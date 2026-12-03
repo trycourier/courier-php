@@ -10,7 +10,7 @@ use Courier\Core\Concerns\SdkParams;
 use Courier\Core\Contracts\BaseModel;
 
 /**
- * Publish a notification template. Publishes the current draft by default. Pass a version in the request body to publish a specific historical version.
+ * Publish a notification template. Publishes the current draft by default. Pass a version in the request body to publish a specific historical version. Publishing a historical version also replaces the draft with it, so unpublished changes are lost.
  *
  * @see Courier\Services\NotificationsService::publish()
  *

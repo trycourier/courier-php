@@ -11,7 +11,7 @@ use Courier\Core\Concerns\SdkParams;
 use Courier\Core\Contracts\BaseModel;
 
 /**
- * Replaces a journey's working draft, leaving the published version live until you publish. Reach for this when editing a journey already running.
+ * Replaces a journey's working draft, leaving the published version live until you publish. Reach for this when editing a journey already running. Start from the draft (`GET /journeys/{templateId}?version=draft`), not the published version, or unpublished changes are lost.
  *
  * @see Courier\Services\JourneysService::replace()
  *
