@@ -27,6 +27,9 @@ final class ProfileGetResponse implements BaseModel
     #[Required(map: 'mixed')]
     public array $profile;
 
+    /**
+     * The legacy per-notification and per-category preferences: an object with `notifications` (keyed by notification template ID) and `categories` (keyed by category ID), or `{}` when none are set. Sends still apply them, and replacing the profile leaves them unchanged. Subscription topic preferences are at `GET /users/{user_id}/preferences`.
+     */
     #[Optional(nullable: true)]
     public ?RecipientPreferences $preferences;
 
@@ -82,6 +85,8 @@ final class ProfileGetResponse implements BaseModel
     }
 
     /**
+     * The legacy per-notification and per-category preferences: an object with `notifications` (keyed by notification template ID) and `categories` (keyed by category ID), or `{}` when none are set. Sends still apply them, and replacing the profile leaves them unchanged. Subscription topic preferences are at `GET /users/{user_id}/preferences`.
+     *
      * @param RecipientPreferences|RecipientPreferencesShape|null $preferences
      */
     public function withPreferences(

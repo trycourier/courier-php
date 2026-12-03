@@ -10,7 +10,7 @@ use Courier\Core\Concerns\SdkParams;
 use Courier\Core\Contracts\BaseModel;
 
 /**
- * Overwrites a user profile in full, removing any key absent from the request body. Use the patch endpoint when changing a single field.
+ * Overwrites a user profile in full, removing any key absent from the request body. Use the patch endpoint when changing a single field. The legacy `preferences` are kept apart from `profile` on the user's record, so a replace leaves them unchanged.
  *
  * @see Courier\Services\ProfilesService::replace()
  *
