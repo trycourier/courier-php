@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.4.1](https://github.com/trycourier/courier-php/compare/v8.4.0...v8.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **api:** say journey versions come back in one page, with the journey's created time ([#196](https://github.com/trycourier/courier-php/issues/196)) ([f90d4bc](https://github.com/trycourier/courier-php/commit/f90d4bc3a6bc6c6467e856abcf1379e3b2283059))
+
 ## [8.4.0](https://github.com/trycourier/courier-php/compare/v8.3.0...v8.4.0) (2026-12-03)
 
 
