@@ -1,5 +1,24 @@
 # Changelog
 
+## [8.4.0](https://github.com/trycourier/courier-php/compare/v8.3.0...v8.4.0) (2026-12-03)
+
+
+### Features
+
+* **api:** journey template versions, optional recipient _type, accurate descriptions ([#194](https://github.com/trycourier/courier-php/issues/194)) ([c19e2aa](https://github.com/trycourier/courier-php/commit/c19e2aa853a101d2193a474ac63f28375a919b2f))
+
+
+### Bug Fixes
+
+* **api:** content replace requires version ([#195](https://github.com/trycourier/courier-php/issues/195)) ([14e971b](https://github.com/trycourier/courier-php/commit/14e971b5b6e6d2d2abae4034efdc51c01f75a012))
+* **api:** correct request shapes the MCP end-to-end run found ([#193](https://github.com/trycourier/courier-php/issues/193)) ([dc88313](https://github.com/trycourier/courier-php/commit/dc88313f14d6c2a64c168d29c2cb9c0e7452709f))
+* **api:** say what deleting a provider does to routing strategies ([#286](https://github.com/trycourier/courier-php/issues/286)) ([#192](https://github.com/trycourier/courier-php/issues/192)) ([1e5c15f](https://github.com/trycourier/courier-php/commit/1e5c15f7cf33a1b13222faef89eb6b5841e336b4))
+
+
+### Chores
+
+* **api:** regenerate SDK ([#190](https://github.com/trycourier/courier-php/issues/190)) ([09cfed0](https://github.com/trycourier/courier-php/commit/09cfed04002545d359add264be863ae3acf62141))
+
 ## [8.3.0](https://github.com/trycourier/courier-php/compare/v8.2.0...v8.3.0) (2026-11-24)
 
 
