@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.4.4](https://github.com/trycourier/courier-php/compare/v8.4.3...v8.4.4) (2026-12-04)
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#206](https://github.com/trycourier/courier-php/issues/206)) ([be89ada](https://github.com/trycourier/courier-php/commit/be89adafe115a14d352f354d0ae2d0126ae98e4b))
+
 ## [8.4.3](https://github.com/trycourier/courier-php/compare/v8.4.2...v8.4.3) (2026-12-03)
 
 
