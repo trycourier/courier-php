@@ -39,7 +39,7 @@ final class MessageListParams implements BaseModel
     use SdkParams;
 
     /**
-     * A boolean value that indicates whether archived messages should be included in the response.
+     * Filters on archive state. `true` returns only archived messages, and `false` returns only messages that are not archived. Leave it out to return both.
      */
     #[Optional(nullable: true)]
     public ?bool $archived;
@@ -179,7 +179,7 @@ final class MessageListParams implements BaseModel
     }
 
     /**
-     * A boolean value that indicates whether archived messages should be included in the response.
+     * Filters on archive state. `true` returns only archived messages, and `false` returns only messages that are not archived. Leave it out to return both.
      */
     public function withArchived(?bool $archived): self
     {

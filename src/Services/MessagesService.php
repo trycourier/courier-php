@@ -61,7 +61,7 @@ final class MessagesService implements MessagesContract
      *
      * Returns previously sent messages, most recent first, each carrying its status, recipient, channel, and provider. Paged by cursor.
      *
-     * @param bool|null $archived a boolean value that indicates whether archived messages should be included in the response
+     * @param bool|null $archived Filters on archive state. `true` returns only archived messages, and `false` returns only messages that are not archived. Leave it out to return both.
      * @param string|null $cursor a unique identifier that allows for fetching the next set of messages
      * @param string|null $enqueuedAfter the enqueued datetime of a message to filter out messages received before
      * @param string|null $event a unique identifier representing the event that was used to send the event
