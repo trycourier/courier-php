@@ -1,5 +1,18 @@
 # Changelog
 
+## [8.5.1](https://github.com/trycourier/courier-php/compare/v8.5.0...v8.5.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **api:** require type on every Elemental node in requests ([#213](https://github.com/trycourier/courier-php/issues/213)) ([66dee33](https://github.com/trycourier/courier-php/commit/66dee33b69d7bfded0e04eb068b5a76f597adc58))
+
+
+### Documentation
+
+* **api:** correct wait_period and x-idempotency-expiration descriptions ([#214](https://github.com/trycourier/courier-php/issues/214)) ([541e85a](https://github.com/trycourier/courier-php/commit/541e85a63f41873e9bdb2f64aee68e178c5ead3b))
+* **api:** re-adding a list subscriber keeps their preferences ([#211](https://github.com/trycourier/courier-php/issues/211)) ([b3163d4](https://github.com/trycourier/courier-php/commit/b3163d471a6b63c43767bbaac3e52c69daf84de1))
+
 ## [8.5.0](https://github.com/trycourier/courier-php/compare/v8.4.3...v8.5.0) (2026-12-07)
 
 
