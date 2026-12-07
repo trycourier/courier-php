@@ -59,6 +59,8 @@ final class ListsRawService implements ListsRawContract
      *
      * Creates or replaces a list from a name and preferences. Subscribers are managed through the separate subscriptions endpoints.
      *
+     * This replaces the list's name and preferences: a field left out of the body is cleared. To change one field, retrieve the list first and send it back with your change.
+     *
      * @param string $listID a unique identifier representing the list you wish to retrieve
      * @param array{
      *   name: string,

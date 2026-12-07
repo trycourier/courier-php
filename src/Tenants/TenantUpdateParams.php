@@ -13,6 +13,8 @@ use Courier\Core\Contracts\BaseModel;
 /**
  * Creates or replaces a tenant from a name, parent, brand, properties, and default preferences supplied in the request body.
  *
+ * This replaces the whole tenant: a field left out of the body is cleared. To change one field, retrieve the tenant first and send it back with your change.
+ *
  * @see Courier\Services\TenantsService::update()
  *
  * @phpstan-import-type DefaultPreferencesShape from \Courier\Tenants\DefaultPreferences

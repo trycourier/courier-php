@@ -8,12 +8,15 @@ use Courier\Core\Attributes\Optional;
 use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
+use Courier\ElementalListItemNode;
+use Courier\ElementalListNode\ListType;
 use Courier\ElementalNodeNonChannel\UnionMember6\Type;
 use Courier\LocaleItem;
 
 /**
- * Raw HTML string inside an Elemental document. When rendering a message, this node is turned into output only for the email channel; for other channels it produces no blocks.
+ * Renders an ordered (numbered) or unordered (bulleted) list. Each child is a `list-item`. Lists nest up to 5 levels deep.
  *
+ * @phpstan-import-type ElementalListItemNodeShape from \Courier\ElementalListItemNode
  * @phpstan-import-type LocaleItemShape from \Courier\LocaleItem
  *
  * @phpstan-type UnionMember6Shape = array{
@@ -21,8 +24,14 @@ use Courier\LocaleItem;
  *   if?: string|null,
  *   loop?: string|null,
  *   ref?: string|null,
- *   content: string,
+ *   elements: list<ElementalListItemNode|ElementalListItemNodeShape>,
+ *   listType: ListType|value-of<ListType>,
+ *   fontSize?: string|null,
+ *   imgHref?: string|null,
+ *   imgSrc?: string|null,
+ *   lineHeight?: string|null,
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
+ *   padding?: string|null,
  *   type?: null|Type|value-of<Type>,
  * }
  */
@@ -45,10 +54,44 @@ final class UnionMember6 implements BaseModel
     public ?string $ref;
 
     /**
-     * Raw HTML string to render inside the notification.
+     * The list's items.
+     *
+     * @var list<ElementalListItemNode> $elements
      */
-    #[Required]
-    public string $content;
+    #[Required(list: ElementalListItemNode::class)]
+    public array $elements;
+
+    /**
+     * Whether the list is numbered (`ordered`) or bulleted (`unordered`).
+     *
+     * @var value-of<ListType> $listType
+     */
+    #[Required('list_type', enum: ListType::class)]
+    public string $listType;
+
+    /**
+     * CSS px font size for the whole list, e.g. `16px`. Email only.
+     */
+    #[Optional('font_size', nullable: true)]
+    public ?string $fontSize;
+
+    /**
+     * A link URL for the bullet image.
+     */
+    #[Optional(nullable: true)]
+    public ?string $imgHref;
+
+    /**
+     * The URL of an image to use as the bullet.
+     */
+    #[Optional(nullable: true)]
+    public ?string $imgSrc;
+
+    /**
+     * CSS line height for the whole list, as a px value or a unitless multiplier, e.g. `24px` or `1.5`. Email only.
+     */
+    #[Optional('line_height', nullable: true)]
+    public ?string $lineHeight;
 
     /**
      * Region specific content. See [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/) for more details.
@@ -57,6 +100,12 @@ final class UnionMember6 implements BaseModel
      */
     #[Optional(map: LocaleItem::class, nullable: true)]
     public ?array $locales;
+
+    /**
+     * CSS padding for the list.
+     */
+    #[Optional(nullable: true)]
+    public ?string $padding;
 
     /** @var value-of<Type>|null $type */
     #[Optional(enum: Type::class)]
@@ -67,13 +116,13 @@ final class UnionMember6 implements BaseModel
      *
      * To enforce required parameters use
      * ```
-     * UnionMember6::with(content: ...)
+     * UnionMember6::with(elements: ..., listType: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new UnionMember6)->withContent(...)
+     * (new UnionMember6)->withElements(...)->withListType(...)
      * ```
      */
     public function __construct()
@@ -86,28 +135,42 @@ final class UnionMember6 implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param list<ElementalListItemNode|ElementalListItemNodeShape> $elements
+     * @param ListType|value-of<ListType> $listType
      * @param list<string>|null $channels
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param Type|value-of<Type>|null $type
      */
     public static function with(
-        string $content,
+        array $elements,
+        ListType|string $listType,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
         ?string $ref = null,
+        ?string $fontSize = null,
+        ?string $imgHref = null,
+        ?string $imgSrc = null,
+        ?string $lineHeight = null,
         ?array $locales = null,
+        ?string $padding = null,
         Type|string|null $type = null,
     ): self {
         $self = new self;
 
-        $self['content'] = $content;
+        $self['elements'] = $elements;
+        $self['listType'] = $listType;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
+        null !== $fontSize && $self['fontSize'] = $fontSize;
+        null !== $imgHref && $self['imgHref'] = $imgHref;
+        null !== $imgSrc && $self['imgSrc'] = $imgSrc;
+        null !== $lineHeight && $self['lineHeight'] = $lineHeight;
         null !== $locales && $self['locales'] = $locales;
+        null !== $padding && $self['padding'] = $padding;
         null !== $type && $self['type'] = $type;
 
         return $self;
@@ -149,12 +212,71 @@ final class UnionMember6 implements BaseModel
     }
 
     /**
-     * Raw HTML string to render inside the notification.
+     * The list's items.
+     *
+     * @param list<ElementalListItemNode|ElementalListItemNodeShape> $elements
      */
-    public function withContent(string $content): self
+    public function withElements(array $elements): self
     {
         $self = clone $this;
-        $self['content'] = $content;
+        $self['elements'] = $elements;
+
+        return $self;
+    }
+
+    /**
+     * Whether the list is numbered (`ordered`) or bulleted (`unordered`).
+     *
+     * @param ListType|value-of<ListType> $listType
+     */
+    public function withListType(ListType|string $listType): self
+    {
+        $self = clone $this;
+        $self['listType'] = $listType;
+
+        return $self;
+    }
+
+    /**
+     * CSS px font size for the whole list, e.g. `16px`. Email only.
+     */
+    public function withFontSize(?string $fontSize): self
+    {
+        $self = clone $this;
+        $self['fontSize'] = $fontSize;
+
+        return $self;
+    }
+
+    /**
+     * A link URL for the bullet image.
+     */
+    public function withImgHref(?string $imgHref): self
+    {
+        $self = clone $this;
+        $self['imgHref'] = $imgHref;
+
+        return $self;
+    }
+
+    /**
+     * The URL of an image to use as the bullet.
+     */
+    public function withImgSrc(?string $imgSrc): self
+    {
+        $self = clone $this;
+        $self['imgSrc'] = $imgSrc;
+
+        return $self;
+    }
+
+    /**
+     * CSS line height for the whole list, as a px value or a unitless multiplier, e.g. `24px` or `1.5`. Email only.
+     */
+    public function withLineHeight(?string $lineHeight): self
+    {
+        $self = clone $this;
+        $self['lineHeight'] = $lineHeight;
 
         return $self;
     }
@@ -168,6 +290,17 @@ final class UnionMember6 implements BaseModel
     {
         $self = clone $this;
         $self['locales'] = $locales;
+
+        return $self;
+    }
+
+    /**
+     * CSS padding for the list.
+     */
+    public function withPadding(?string $padding): self
+    {
+        $self = clone $this;
+        $self['padding'] = $padding;
 
         return $self;
     }

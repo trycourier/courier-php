@@ -86,9 +86,7 @@ final class ProfilesTest extends TestCase
 
         $result = $this->client->profiles->update(
             'user_id',
-            patch: [
-                ['op' => 'replace', 'path' => '/email', 'value' => 'jdoe@example.com'],
-            ],
+            patch: [['op' => 'replace', 'path' => '/email']]
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -105,7 +103,12 @@ final class ProfilesTest extends TestCase
         $result = $this->client->profiles->update(
             'user_id',
             patch: [
-                ['op' => 'replace', 'path' => '/email', 'value' => 'jdoe@example.com'],
+                [
+                    'op' => 'replace',
+                    'path' => '/email',
+                    'from' => 'from',
+                    'value' => 'jdoe@example.com',
+                ],
             ],
         );
 

@@ -14,6 +14,7 @@ use Courier\ElementalChannelNodeWithType\Type;
  *
  * @phpstan-import-type ElementalNodeNonChannelVariants from \Courier\ElementalNodeNonChannel
  * @phpstan-import-type ElementalNodeNonChannelShape from \Courier\ElementalNodeNonChannel
+ * @phpstan-import-type LocaleItemShape from \Courier\LocaleItem
  *
  * @phpstan-type ElementalChannelNodeWithTypeShape = array{
  *   channels?: list<string>|null,
@@ -22,8 +23,10 @@ use Courier\ElementalChannelNodeWithType\Type;
  *   ref?: string|null,
  *   channel?: string|null,
  *   elements?: list<ElementalNodeNonChannelShape>|null,
+ *   fontFamily?: string|null,
  *   fontSize?: string|null,
  *   lineHeight?: string|null,
+ *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
  *   padding?: string|null,
  *   raw?: array<string,mixed>|null,
  *   type?: null|Type|value-of<Type>,
@@ -64,6 +67,12 @@ final class ElementalChannelNodeWithType implements BaseModel
     public ?array $elements;
 
     /**
+     * Email only. The CSS `font-family` stack for the rendered email, such as `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to `Helvetica, Arial, sans-serif`.
+     */
+    #[Optional('font_family', nullable: true)]
+    public ?string $fontFamily;
+
+    /**
      * Email only. Document-level base font size (CSS px, e.g. `16px`) for body content — text, quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`) and `subtext` keep their preset sizes.
      */
     #[Optional('font_size', nullable: true)]
@@ -74,6 +83,14 @@ final class ElementalChannelNodeWithType implements BaseModel
      */
     #[Optional('line_height', nullable: true)]
     public ?string $lineHeight;
+
+    /**
+     * Region specific content. See [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/) for more details.
+     *
+     * @var array<string,LocaleItem>|null $locales
+     */
+    #[Optional(map: LocaleItem::class, nullable: true)]
+    public ?array $locales;
 
     /**
      * Email only. Document-level body padding applied once around the email body, as a CSS px shorthand (1–4 values), e.g. `48px 64px`.
@@ -105,6 +122,7 @@ final class ElementalChannelNodeWithType implements BaseModel
      *
      * @param list<string>|null $channels
      * @param list<ElementalNodeNonChannelShape>|null $elements
+     * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param array<string,mixed>|null $raw
      * @param Type|value-of<Type>|null $type
      */
@@ -115,8 +133,10 @@ final class ElementalChannelNodeWithType implements BaseModel
         ?string $ref = null,
         ?string $channel = null,
         ?array $elements = null,
+        ?string $fontFamily = null,
         ?string $fontSize = null,
         ?string $lineHeight = null,
+        ?array $locales = null,
         ?string $padding = null,
         ?array $raw = null,
         Type|string|null $type = null,
@@ -129,8 +149,10 @@ final class ElementalChannelNodeWithType implements BaseModel
         null !== $ref && $self['ref'] = $ref;
         null !== $channel && $self['channel'] = $channel;
         null !== $elements && $self['elements'] = $elements;
+        null !== $fontFamily && $self['fontFamily'] = $fontFamily;
         null !== $fontSize && $self['fontSize'] = $fontSize;
         null !== $lineHeight && $self['lineHeight'] = $lineHeight;
+        null !== $locales && $self['locales'] = $locales;
         null !== $padding && $self['padding'] = $padding;
         null !== $raw && $self['raw'] = $raw;
         null !== $type && $self['type'] = $type;
@@ -200,6 +222,17 @@ final class ElementalChannelNodeWithType implements BaseModel
     }
 
     /**
+     * Email only. The CSS `font-family` stack for the rendered email, such as `Roboto, Arial, sans-serif`. Google Fonts are loaded automatically. Defaults to `Helvetica, Arial, sans-serif`.
+     */
+    public function withFontFamily(?string $fontFamily): self
+    {
+        $self = clone $this;
+        $self['fontFamily'] = $fontFamily;
+
+        return $self;
+    }
+
+    /**
      * Email only. Document-level base font size (CSS px, e.g. `16px`) for body content — text, quote, list and action button labels. Heading styles (`h1`/`h2`/`h3`) and `subtext` keep their preset sizes.
      */
     public function withFontSize(?string $fontSize): self
@@ -217,6 +250,19 @@ final class ElementalChannelNodeWithType implements BaseModel
     {
         $self = clone $this;
         $self['lineHeight'] = $lineHeight;
+
+        return $self;
+    }
+
+    /**
+     * Region specific content. See [locales docs](https://www.courier.com/docs/platform/content/elemental/locales/) for more details.
+     *
+     * @param array<string,LocaleItem|LocaleItemShape>|null $locales
+     */
+    public function withLocales(?array $locales): self
+    {
+        $self = clone $this;
+        $self['locales'] = $locales;
 
         return $self;
     }

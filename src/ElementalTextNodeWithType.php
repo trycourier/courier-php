@@ -14,6 +14,7 @@ use Courier\ElementalTextNodeWithType\Type;
 /**
  * Represents a body of text to be rendered inside of the notification.
  *
+ * @phpstan-import-type ElementalTextContentShape from \Courier\ElementalTextContent
  * @phpstan-import-type LocaleItemShape from \Courier\LocaleItem
  *
  * @phpstan-type ElementalTextNodeWithTypeShape = array{
@@ -25,6 +26,7 @@ use Courier\ElementalTextNodeWithType\Type;
  *   bold?: string|null,
  *   color?: string|null,
  *   content?: string|null,
+ *   elements?: list<ElementalTextContent|ElementalTextContentShape>|null,
  *   fontSize?: string|null,
  *   format?: null|Format|value-of<Format>,
  *   italic?: string|null,
@@ -80,6 +82,14 @@ final class ElementalTextNodeWithType implements BaseModel
      */
     #[Optional]
     public ?string $content;
+
+    /**
+     * The text as inline runs (string, link and img), each with its own styling. Set this, `content`, or both. When both are set, Courier uses `elements` and ignores `content`.
+     *
+     * @var list<ElementalTextContent>|null $elements
+     */
+    #[Optional(list: ElementalTextContent::class, nullable: true)]
+    public ?array $elements;
 
     /**
      * CSS px font size for this text block, e.g. `16px`. Overrides the size of the `text_style` preset. Email only.
@@ -143,6 +153,7 @@ final class ElementalTextNodeWithType implements BaseModel
      *
      * @param list<string>|null $channels
      * @param Align|value-of<Align>|null $align
+     * @param list<ElementalTextContent|ElementalTextContentShape>|null $elements
      * @param Format|value-of<Format>|null $format
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param TextStyle|value-of<TextStyle>|null $textStyle
@@ -157,6 +168,7 @@ final class ElementalTextNodeWithType implements BaseModel
         ?string $bold = null,
         ?string $color = null,
         ?string $content = null,
+        ?array $elements = null,
         ?string $fontSize = null,
         Format|string|null $format = null,
         ?string $italic = null,
@@ -177,6 +189,7 @@ final class ElementalTextNodeWithType implements BaseModel
         null !== $bold && $self['bold'] = $bold;
         null !== $color && $self['color'] = $color;
         null !== $content && $self['content'] = $content;
+        null !== $elements && $self['elements'] = $elements;
         null !== $fontSize && $self['fontSize'] = $fontSize;
         null !== $format && $self['format'] = $format;
         null !== $italic && $self['italic'] = $italic;
@@ -268,6 +281,19 @@ final class ElementalTextNodeWithType implements BaseModel
     {
         $self = clone $this;
         $self['content'] = $content;
+
+        return $self;
+    }
+
+    /**
+     * The text as inline runs (string, link and img), each with its own styling. Set this, `content`, or both. When both are set, Courier uses `elements` and ignores `content`.
+     *
+     * @param list<ElementalTextContent|ElementalTextContentShape>|null $elements
+     */
+    public function withElements(?array $elements): self
+    {
+        $self = clone $this;
+        $self['elements'] = $elements;
 
         return $self;
     }

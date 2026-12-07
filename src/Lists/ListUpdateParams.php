@@ -14,6 +14,8 @@ use Courier\RecipientPreferences;
 /**
  * Creates or replaces a list from a name and preferences. Subscribers are managed through the separate subscriptions endpoints.
  *
+ * This replaces the list's name and preferences: a field left out of the body is cleared. To change one field, retrieve the list first and send it back with your change.
+ *
  * @see Courier\Services\ListsService::update()
  *
  * @phpstan-import-type RecipientPreferencesShape from \Courier\RecipientPreferences

@@ -6,5 +6,5 @@ namespace Courier\ElementalNodeNonChannel\UnionMember6;
 
 enum Type: string
 {
-    case HTML = 'html';
+    case LIST = 'list';
 }

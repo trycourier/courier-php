@@ -14,6 +14,7 @@ use Courier\ElementalNodeNonChannel\UnionMember3;
 use Courier\ElementalNodeNonChannel\UnionMember4;
 use Courier\ElementalNodeNonChannel\UnionMember5;
 use Courier\ElementalNodeNonChannel\UnionMember6;
+use Courier\ElementalNodeNonChannel\UnionMember7;
 
 /**
  * Any Elemental node except a channel block. Channel elements are only valid as top-level elements, so the `elements` nested inside one can never be another channel. Keeping this union channel-free also keeps the schema acyclic; a recursive `$ref` here breaks the generated Python models.
@@ -25,9 +26,10 @@ use Courier\ElementalNodeNonChannel\UnionMember6;
  * @phpstan-import-type UnionMember4Shape from \Courier\ElementalNodeNonChannel\UnionMember4
  * @phpstan-import-type UnionMember5Shape from \Courier\ElementalNodeNonChannel\UnionMember5
  * @phpstan-import-type UnionMember6Shape from \Courier\ElementalNodeNonChannel\UnionMember6
+ * @phpstan-import-type UnionMember7Shape from \Courier\ElementalNodeNonChannel\UnionMember7
  *
- * @phpstan-type ElementalNodeNonChannelVariants = UnionMember0|UnionMember1|UnionMember2|UnionMember3|UnionMember4|UnionMember5|UnionMember6
- * @phpstan-type ElementalNodeNonChannelShape = ElementalNodeNonChannelVariants|UnionMember0Shape|UnionMember1Shape|UnionMember2Shape|UnionMember3Shape|UnionMember4Shape|UnionMember5Shape|UnionMember6Shape
+ * @phpstan-type ElementalNodeNonChannelVariants = UnionMember0|UnionMember1|UnionMember2|UnionMember3|UnionMember4|UnionMember5|UnionMember6|UnionMember7
+ * @phpstan-type ElementalNodeNonChannelShape = ElementalNodeNonChannelVariants|UnionMember0Shape|UnionMember1Shape|UnionMember2Shape|UnionMember3Shape|UnionMember4Shape|UnionMember5Shape|UnionMember6Shape|UnionMember7Shape
  */
 final class ElementalNodeNonChannel implements ConverterSource
 {
@@ -46,6 +48,7 @@ final class ElementalNodeNonChannel implements ConverterSource
             UnionMember4::class,
             UnionMember5::class,
             UnionMember6::class,
+            UnionMember7::class,
         ];
     }
 }
