@@ -82,7 +82,7 @@ final class InvokeTest extends TestCase
             recipient: 'user-yes',
             template: 'template',
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -120,7 +120,7 @@ final class InvokeTest extends TestCase
             profile: ['email' => 'bar'],
             template: 'template',
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

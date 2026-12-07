@@ -154,7 +154,7 @@ final class TemplatesTest extends TestCase
             providerKey: 'x',
             state: 'state',
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -296,7 +296,7 @@ final class TemplatesTest extends TestCase
             templateID: 'x',
             version: 'v321669910225',
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
