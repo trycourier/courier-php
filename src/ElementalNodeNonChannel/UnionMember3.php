@@ -35,7 +35,7 @@ use Courier\LocaleItem;
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
  *   padding?: string|null,
  *   style?: null|Style|value-of<Style>,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class UnionMember3 implements BaseModel
@@ -134,22 +134,22 @@ final class UnionMember3 implements BaseModel
     #[Optional(enum: Style::class, nullable: true)]
     public ?string $style;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     /**
      * `new UnionMember3()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * UnionMember3::with(content: ..., href: ...)
+     * UnionMember3::with(content: ..., href: ..., type: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new UnionMember3)->withContent(...)->withHref(...)
+     * (new UnionMember3)->withContent(...)->withHref(...)->withType(...)
      * ```
      */
     public function __construct()
@@ -162,15 +162,16 @@ final class UnionMember3 implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param Alignment|value-of<Alignment>|null $align
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param Style|value-of<Style>|null $style
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
         string $content,
         string $href,
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -185,12 +186,12 @@ final class UnionMember3 implements BaseModel
         ?array $locales = null,
         ?string $padding = null,
         Style|string|null $style = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
 
         $self['content'] = $content;
         $self['href'] = $href;
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -206,7 +207,6 @@ final class UnionMember3 implements BaseModel
         null !== $locales && $self['locales'] = $locales;
         null !== $padding && $self['padding'] = $padding;
         null !== $style && $self['style'] = $style;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

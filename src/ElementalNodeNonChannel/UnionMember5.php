@@ -30,7 +30,7 @@ use Courier\TextStyle;
  *   lineHeight?: string|null,
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
  *   textStyle?: null|TextStyle|value-of<TextStyle>,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class UnionMember5 implements BaseModel
@@ -91,22 +91,22 @@ final class UnionMember5 implements BaseModel
     #[Optional('text_style', enum: TextStyle::class)]
     public ?string $textStyle;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     /**
      * `new UnionMember5()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * UnionMember5::with(content: ...)
+     * UnionMember5::with(content: ..., type: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new UnionMember5)->withContent(...)
+     * (new UnionMember5)->withContent(...)->withType(...)
      * ```
      */
     public function __construct()
@@ -119,14 +119,15 @@ final class UnionMember5 implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param Alignment|value-of<Alignment>|null $align
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param TextStyle|value-of<TextStyle>|null $textStyle
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
         string $content,
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -137,11 +138,11 @@ final class UnionMember5 implements BaseModel
         ?string $lineHeight = null,
         ?array $locales = null,
         TextStyle|string|null $textStyle = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
 
         $self['content'] = $content;
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -153,7 +154,6 @@ final class UnionMember5 implements BaseModel
         null !== $lineHeight && $self['lineHeight'] = $lineHeight;
         null !== $locales && $self['locales'] = $locales;
         null !== $textStyle && $self['textStyle'] = $textStyle;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

@@ -44,7 +44,9 @@ final class NotificationsTest extends TestCase
         $result = $this->client->notifications->create(
             notification: [
                 'brand' => ['id' => 'bnd_01kx4mrd0pfzw8wt7pn7p2fzag'],
-                'content' => ['elements' => [[]], 'version' => '2022-01-01'],
+                'content' => [
+                    'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+                ],
                 'name' => 'Welcome Email',
                 'routing' => ['strategyID' => 'rs_01kx4h2jdafq8bk9amzvy6hbv0'],
                 'subscription' => ['topicID' => 'pt_01kx4h2jdafq8bk9a26x0kvd1t'],
@@ -260,7 +262,9 @@ final class NotificationsTest extends TestCase
 
         $result = $this->client->notifications->putContent(
             'id',
-            content: ['elements' => [[]], 'version' => '2022-01-01']
+            content: [
+                'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+            ],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -489,7 +493,9 @@ final class NotificationsTest extends TestCase
             'id',
             notification: [
                 'brand' => ['id' => 'id'],
-                'content' => ['elements' => [[]], 'version' => '2022-01-01'],
+                'content' => [
+                    'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+                ],
                 'name' => 'Updated Name',
                 'routing' => ['strategyID' => 'strategy_id'],
                 'subscription' => ['topicID' => 'topic_id'],

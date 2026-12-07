@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Courier;
 
 use Courier\Core\Attributes\Optional;
+use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 use Courier\ElementalChannelNodeWithType\Type;
@@ -29,7 +30,7 @@ use Courier\ElementalChannelNodeWithType\Type;
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
  *   padding?: string|null,
  *   raw?: array<string,mixed>|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalChannelNodeWithType implements BaseModel
@@ -106,10 +107,24 @@ final class ElementalChannelNodeWithType implements BaseModel
     #[Optional(map: 'mixed', nullable: true)]
     public ?array $raw;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
+    /**
+     * `new ElementalChannelNodeWithType()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * ElementalChannelNodeWithType::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new ElementalChannelNodeWithType)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -120,13 +135,14 @@ final class ElementalChannelNodeWithType implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param list<ElementalNodeNonChannelShape>|null $elements
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param array<string,mixed>|null $raw
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -139,9 +155,10 @@ final class ElementalChannelNodeWithType implements BaseModel
         ?array $locales = null,
         ?string $padding = null,
         ?array $raw = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
+
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -155,7 +172,6 @@ final class ElementalChannelNodeWithType implements BaseModel
         null !== $locales && $self['locales'] = $locales;
         null !== $padding && $self['padding'] = $padding;
         null !== $raw && $self['raw'] = $raw;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

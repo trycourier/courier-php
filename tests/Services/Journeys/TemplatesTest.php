@@ -46,7 +46,9 @@ final class TemplatesTest extends TestCase
             channel: 'email',
             notification: [
                 'brand' => ['id' => 'id'],
-                'content' => ['elements' => [[]], 'version' => '2022-01-01'],
+                'content' => [
+                    'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+                ],
                 'name' => 'Welcome email',
                 'subscription' => ['topicID' => 'topic_id'],
                 'tags' => ['string'],
@@ -311,7 +313,9 @@ final class TemplatesTest extends TestCase
         $result = $this->client->journeys->templates->putContent(
             'x',
             templateID: 'x',
-            content: ['elements' => [[]], 'version' => '2022-01-01'],
+            content: [
+                'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+            ],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -498,7 +502,9 @@ final class TemplatesTest extends TestCase
             templateID: 'x',
             notification: [
                 'brand' => ['id' => 'id'],
-                'content' => ['elements' => [[]], 'version' => '2022-01-01'],
+                'content' => [
+                    'elements' => [['type' => 'text']], 'version' => '2022-01-01',
+                ],
                 'name' => 'name',
                 'subscription' => ['topicID' => 'topic_id'],
                 'tags' => ['string'],

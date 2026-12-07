@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Courier;
 
 use Courier\Core\Attributes\Optional;
+use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 use Courier\ElementalMetaNodeWithType\Type;
@@ -17,7 +18,7 @@ use Courier\ElementalMetaNodeWithType\Type;
  *   loop?: string|null,
  *   ref?: string|null,
  *   title?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalMetaNodeWithType implements BaseModel
@@ -41,10 +42,24 @@ final class ElementalMetaNodeWithType implements BaseModel
     #[Optional(nullable: true)]
     public ?string $title;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
+    /**
+     * `new ElementalMetaNodeWithType()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * ElementalMetaNodeWithType::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new ElementalMetaNodeWithType)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -55,23 +70,24 @@ final class ElementalMetaNodeWithType implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
+        Type|string $type,
         ?array $channels = null,
         ?string $loop = null,
         ?string $ref = null,
         ?string $title = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
+
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $title && $self['title'] = $title;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

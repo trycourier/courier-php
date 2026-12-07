@@ -26,7 +26,7 @@ use Courier\ElementalImageNodeWithType\Type;
  *   href?: string|null,
  *   padding?: string|null,
  *   width?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalImageNodeWithType implements BaseModel
@@ -93,22 +93,22 @@ final class ElementalImageNodeWithType implements BaseModel
     #[Optional(nullable: true)]
     public ?string $width;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     /**
      * `new ElementalImageNodeWithType()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * ElementalImageNodeWithType::with(src: ...)
+     * ElementalImageNodeWithType::with(src: ..., type: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new ElementalImageNodeWithType)->withSrc(...)
+     * (new ElementalImageNodeWithType)->withSrc(...)->withType(...)
      * ```
      */
     public function __construct()
@@ -121,12 +121,13 @@ final class ElementalImageNodeWithType implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param Alignment|value-of<Alignment>|null $align
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
         string $src,
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -138,11 +139,11 @@ final class ElementalImageNodeWithType implements BaseModel
         ?string $href = null,
         ?string $padding = null,
         ?string $width = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
 
         $self['src'] = $src;
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -155,7 +156,6 @@ final class ElementalImageNodeWithType implements BaseModel
         null !== $href && $self['href'] = $href;
         null !== $padding && $self['padding'] = $padding;
         null !== $width && $self['width'] = $width;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

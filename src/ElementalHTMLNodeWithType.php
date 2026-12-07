@@ -22,7 +22,7 @@ use Courier\ElementalHTMLNodeWithType\Type;
  *   ref?: string|null,
  *   content: string,
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalHTMLNodeWithType implements BaseModel
@@ -57,22 +57,22 @@ final class ElementalHTMLNodeWithType implements BaseModel
     #[Optional(map: LocaleItem::class, nullable: true)]
     public ?array $locales;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     /**
      * `new ElementalHTMLNodeWithType()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * ElementalHTMLNodeWithType::with(content: ...)
+     * ElementalHTMLNodeWithType::with(content: ..., type: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new ElementalHTMLNodeWithType)->withContent(...)
+     * (new ElementalHTMLNodeWithType)->withContent(...)->withType(...)
      * ```
      */
     public function __construct()
@@ -85,29 +85,29 @@ final class ElementalHTMLNodeWithType implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
         string $content,
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
         ?string $ref = null,
         ?array $locales = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
 
         $self['content'] = $content;
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $locales && $self['locales'] = $locales;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }
