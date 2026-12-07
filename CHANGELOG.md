@@ -1,5 +1,19 @@
 # Changelog
 
+## [8.5.0](https://github.com/trycourier/courier-php/compare/v8.4.3...v8.5.0) (2026-12-07)
+
+
+### Features
+
+* **api:** accept automation step conditions, Elemental text runs, typed audience values and JSON Patch values ([#210](https://github.com/trycourier/courier-php/issues/210)) ([9f682fe](https://github.com/trycourier/courier-php/commit/9f682fe979a206080b4e70daff7cf982f1603774))
+
+
+### Bug Fixes
+
+* **agent-tools:** keep slash ids in one path segment, drop null and empty query values, refuse misplaced arguments ([#206](https://github.com/trycourier/courier-php/issues/206)) ([be89ada](https://github.com/trycourier/courier-php/commit/be89adafe115a14d352f354d0ae2d0126ae98e4b))
+* **api:** drop `if` from ElementalMetaNode [C-23114] ([#208](https://github.com/trycourier/courier-php/issues/208)) ([1eb40c7](https://github.com/trycourier/courier-php/commit/1eb40c78697cc8b80d6fb0edb8c0580c8d27e1a5))
+* **api:** tenant template published_at is null for a never-published draft [C-23174] ([#209](https://github.com/trycourier/courier-php/issues/209)) ([821567c](https://github.com/trycourier/courier-php/commit/821567cd26152d9e3e48d1f533c2d12a53db8e29))
+
 ## [8.4.3](https://github.com/trycourier/courier-php/compare/v8.4.2...v8.4.3) (2026-12-03)
 
 
