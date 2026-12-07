@@ -152,7 +152,11 @@ final class TemplatesTest extends TestCase
         $result = $this->client->tenants->templates->replace(
             'template_id',
             tenantID: 'tenant_id',
-            template: ['content' => ['elements' => [[]], 'version' => '2022-01-01']],
+            template: [
+                'content' => [
+                    'elements' => [['type' => 'channel']], 'version' => '2022-01-01',
+                ],
+            ],
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

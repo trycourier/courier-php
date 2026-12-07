@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Courier\ElementalNodeNonChannel;
 
 use Courier\Core\Attributes\Optional;
+use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 use Courier\ElementalNodeNonChannel\UnionMember0\Type;
@@ -38,7 +39,7 @@ use Courier\TextStyle;
  *   strikethrough?: string|null,
  *   textStyle?: null|TextStyle|value-of<TextStyle>,
  *   underline?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class UnionMember0 implements BaseModel
@@ -140,10 +141,24 @@ final class UnionMember0 implements BaseModel
     #[Optional(nullable: true)]
     public ?string $underline;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
+    /**
+     * `new UnionMember0()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * UnionMember0::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new UnionMember0)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -154,15 +169,16 @@ final class UnionMember0 implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param Align|value-of<Align>|null $align
      * @param list<ElementalTextContent|ElementalTextContentShape>|null $elements
      * @param Format|value-of<Format>|null $format
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
      * @param TextStyle|value-of<TextStyle>|null $textStyle
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -180,9 +196,10 @@ final class UnionMember0 implements BaseModel
         ?string $strikethrough = null,
         TextStyle|string|null $textStyle = null,
         ?string $underline = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
+
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -201,7 +218,6 @@ final class UnionMember0 implements BaseModel
         null !== $strikethrough && $self['strikethrough'] = $strikethrough;
         null !== $textStyle && $self['textStyle'] = $textStyle;
         null !== $underline && $self['underline'] = $underline;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

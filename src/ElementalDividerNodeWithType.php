@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Courier;
 
 use Courier\Core\Attributes\Optional;
+use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 use Courier\ElementalDividerNodeWithType\Type;
@@ -18,7 +19,7 @@ use Courier\ElementalDividerNodeWithType\Type;
  *   loop?: string|null,
  *   ref?: string|null,
  *   color?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalDividerNodeWithType implements BaseModel
@@ -45,10 +46,24 @@ final class ElementalDividerNodeWithType implements BaseModel
     #[Optional(nullable: true)]
     public ?string $color;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
+    /**
+     * `new ElementalDividerNodeWithType()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * ElementalDividerNodeWithType::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new ElementalDividerNodeWithType)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -59,25 +74,26 @@ final class ElementalDividerNodeWithType implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
         ?string $ref = null,
         ?string $color = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
+
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $color && $self['color'] = $color;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

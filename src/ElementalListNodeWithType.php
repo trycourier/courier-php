@@ -30,7 +30,7 @@ use Courier\ElementalListNodeWithType\Type;
  *   lineHeight?: string|null,
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
  *   padding?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class ElementalListNodeWithType implements BaseModel
@@ -105,22 +105,25 @@ final class ElementalListNodeWithType implements BaseModel
     #[Optional(nullable: true)]
     public ?string $padding;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
     /**
      * `new ElementalListNodeWithType()` is missing required properties by the API.
      *
      * To enforce required parameters use
      * ```
-     * ElementalListNodeWithType::with(elements: ..., listType: ...)
+     * ElementalListNodeWithType::with(elements: ..., listType: ..., type: ...)
      * ```
      *
      * Otherwise ensure the following setters are called
      *
      * ```
-     * (new ElementalListNodeWithType)->withElements(...)->withListType(...)
+     * (new ElementalListNodeWithType)
+     *   ->withElements(...)
+     *   ->withListType(...)
+     *   ->withType(...)
      * ```
      */
     public function __construct()
@@ -135,13 +138,14 @@ final class ElementalListNodeWithType implements BaseModel
      *
      * @param list<ElementalListItemNode|ElementalListItemNodeShape> $elements
      * @param ListType|value-of<ListType> $listType
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
      * @param array<string,LocaleItem|LocaleItemShape>|null $locales
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
         array $elements,
         ListType|string $listType,
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
@@ -152,12 +156,12 @@ final class ElementalListNodeWithType implements BaseModel
         ?string $lineHeight = null,
         ?array $locales = null,
         ?string $padding = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
 
         $self['elements'] = $elements;
         $self['listType'] = $listType;
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
@@ -169,7 +173,6 @@ final class ElementalListNodeWithType implements BaseModel
         null !== $lineHeight && $self['lineHeight'] = $lineHeight;
         null !== $locales && $self['locales'] = $locales;
         null !== $padding && $self['padding'] = $padding;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }

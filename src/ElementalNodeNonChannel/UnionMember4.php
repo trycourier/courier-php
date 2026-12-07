@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Courier\ElementalNodeNonChannel;
 
 use Courier\Core\Attributes\Optional;
+use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 use Courier\ElementalNodeNonChannel\UnionMember4\Type;
@@ -18,7 +19,7 @@ use Courier\ElementalNodeNonChannel\UnionMember4\Type;
  *   loop?: string|null,
  *   ref?: string|null,
  *   color?: string|null,
- *   type?: null|Type|value-of<Type>,
+ *   type: Type|value-of<Type>,
  * }
  */
 final class UnionMember4 implements BaseModel
@@ -45,10 +46,24 @@ final class UnionMember4 implements BaseModel
     #[Optional(nullable: true)]
     public ?string $color;
 
-    /** @var value-of<Type>|null $type */
-    #[Optional(enum: Type::class)]
-    public ?string $type;
+    /** @var value-of<Type> $type */
+    #[Required(enum: Type::class)]
+    public string $type;
 
+    /**
+     * `new UnionMember4()` is missing required properties by the API.
+     *
+     * To enforce required parameters use
+     * ```
+     * UnionMember4::with(type: ...)
+     * ```
+     *
+     * Otherwise ensure the following setters are called
+     *
+     * ```
+     * (new UnionMember4)->withType(...)
+     * ```
+     */
     public function __construct()
     {
         $this->initialize();
@@ -59,25 +74,26 @@ final class UnionMember4 implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
+     * @param Type|value-of<Type> $type
      * @param list<string>|null $channels
-     * @param Type|value-of<Type>|null $type
      */
     public static function with(
+        Type|string $type,
         ?array $channels = null,
         ?string $if = null,
         ?string $loop = null,
         ?string $ref = null,
         ?string $color = null,
-        Type|string|null $type = null,
     ): self {
         $self = new self;
+
+        $self['type'] = $type;
 
         null !== $channels && $self['channels'] = $channels;
         null !== $if && $self['if'] = $if;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $color && $self['color'] = $color;
-        null !== $type && $self['type'] = $type;
 
         return $self;
     }
