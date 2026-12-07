@@ -60,7 +60,7 @@ final class JourneyBatchNode implements BaseModel
     public string $type;
 
     /**
-     * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new contributing events. Must be less than `max_wait_period`.
+     * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new contributing events. Can't be longer than `max_wait_period`.
      */
     #[Required('wait_period')]
     public string $waitPeriod;
@@ -198,7 +198,7 @@ final class JourneyBatchNode implements BaseModel
     }
 
     /**
-     * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new contributing events. Must be less than `max_wait_period`.
+     * ISO 8601 duration. Quiet window that releases the batch when it elapses with no new contributing events. Can't be longer than `max_wait_period`.
      */
     public function withWaitPeriod(string $waitPeriod): self
     {

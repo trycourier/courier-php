@@ -55,7 +55,7 @@ final class ProvidersTest extends TestCase
             settings: ['api_key' => 'bar'],
             title: 'Production SendGrid',
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

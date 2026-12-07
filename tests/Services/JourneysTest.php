@@ -121,7 +121,7 @@ final class JourneysTest extends TestCase
             enabled: true,
             state: JourneyState::DRAFT,
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType

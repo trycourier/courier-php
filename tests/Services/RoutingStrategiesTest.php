@@ -94,7 +94,7 @@ final class RoutingStrategiesTest extends TestCase
             ],
             tags: ['production', 'email'],
             idempotencyKey: 'order-ORD-456-user-123',
-            xIdempotencyExpiration: '1785312000',
+            xIdempotencyExpiration: '604800',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
