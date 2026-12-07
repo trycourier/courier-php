@@ -38,7 +38,7 @@ final class AudienceUpdateParams implements BaseModel
     public ?string $description;
 
     /**
-     * Filter configuration for audience membership containing an array of filter rules.
+     * The audience's filter: a group of rules (`operator` and `filters`), or a single condition (`operator`, `path` and `value`).
      */
     #[Optional(nullable: true)]
     public ?AudienceFilterConfig $filter;
@@ -98,7 +98,7 @@ final class AudienceUpdateParams implements BaseModel
     }
 
     /**
-     * Filter configuration for audience membership containing an array of filter rules.
+     * The audience's filter: a group of rules (`operator` and `filters`), or a single condition (`operator`, `path` and `value`).
      *
      * @param AudienceFilterConfig|AudienceFilterConfigShape|null $filter
      */

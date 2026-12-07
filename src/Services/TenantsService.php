@@ -74,6 +74,8 @@ final class TenantsService implements TenantsContract
      *
      * Creates or replaces a tenant from a name, parent, brand, properties, and default preferences supplied in the request body.
      *
+     * This replaces the whole tenant: a field left out of the body is cleared. To change one field, retrieve the tenant first and send it back with your change.
+     *
      * @param string $tenantID a unique identifier representing the tenant to be returned
      * @param string $name name of the tenant
      * @param string|null $brandID brand to be used for the account when one is not specified by the send call

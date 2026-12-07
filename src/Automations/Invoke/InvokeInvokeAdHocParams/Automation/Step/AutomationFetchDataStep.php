@@ -18,7 +18,9 @@ use Courier\Core\Contracts\BaseModel;
  * @phpstan-type AutomationFetchDataStepShape = array{
  *   action: Action|value-of<Action>,
  *   webhook: Webhook|WebhookShape,
+ *   if?: string|null,
  *   mergeStrategy?: null|MergeStrategy|value-of<MergeStrategy>,
+ *   ref?: string|null,
  * }
  */
 final class AutomationFetchDataStep implements BaseModel
@@ -33,9 +35,21 @@ final class AutomationFetchDataStep implements BaseModel
     #[Required]
     public Webhook $webhook;
 
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    #[Optional(nullable: true)]
+    public ?string $if;
+
     /** @var value-of<MergeStrategy>|null $mergeStrategy */
     #[Optional('merge_strategy', enum: MergeStrategy::class, nullable: true)]
     public ?string $mergeStrategy;
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    #[Optional(nullable: true)]
+    public ?string $ref;
 
     /**
      * `new AutomationFetchDataStep()` is missing required properties by the API.
@@ -68,14 +82,18 @@ final class AutomationFetchDataStep implements BaseModel
     public static function with(
         Action|string $action,
         Webhook|array $webhook,
+        ?string $if = null,
         MergeStrategy|string|null $mergeStrategy = null,
+        ?string $ref = null,
     ): self {
         $self = new self;
 
         $self['action'] = $action;
         $self['webhook'] = $webhook;
 
+        null !== $if && $self['if'] = $if;
         null !== $mergeStrategy && $self['mergeStrategy'] = $mergeStrategy;
+        null !== $ref && $self['ref'] = $ref;
 
         return $self;
     }
@@ -103,6 +121,17 @@ final class AutomationFetchDataStep implements BaseModel
     }
 
     /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    public function withIf(?string $if): self
+    {
+        $self = clone $this;
+        $self['if'] = $if;
+
+        return $self;
+    }
+
+    /**
      * @param MergeStrategy|value-of<MergeStrategy>|null $mergeStrategy
      */
     public function withMergeStrategy(
@@ -110,6 +139,17 @@ final class AutomationFetchDataStep implements BaseModel
     ): self {
         $self = clone $this;
         $self['mergeStrategy'] = $mergeStrategy;
+
+        return $self;
+    }
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    public function withRef(?string $ref): self
+    {
+        $self = clone $this;
+        $self['ref'] = $ref;
 
         return $self;
     }

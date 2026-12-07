@@ -15,8 +15,10 @@ use Courier\Core\Contracts\BaseModel;
  * @phpstan-type AutomationUpdateProfileStepShape = array{
  *   action: Action|value-of<Action>,
  *   profile: array<string,mixed>,
+ *   if?: string|null,
  *   merge?: null|Merge|value-of<Merge>,
  *   recipientID?: string|null,
+ *   ref?: string|null,
  * }
  */
 final class AutomationUpdateProfileStep implements BaseModel
@@ -32,12 +34,24 @@ final class AutomationUpdateProfileStep implements BaseModel
     #[Required(map: 'mixed')]
     public array $profile;
 
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    #[Optional(nullable: true)]
+    public ?string $if;
+
     /** @var value-of<Merge>|null $merge */
     #[Optional(enum: Merge::class, nullable: true)]
     public ?string $merge;
 
     #[Optional('recipient_id', nullable: true)]
     public ?string $recipientID;
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    #[Optional(nullable: true)]
+    public ?string $ref;
 
     /**
      * `new AutomationUpdateProfileStep()` is missing required properties by the API.
@@ -70,16 +84,20 @@ final class AutomationUpdateProfileStep implements BaseModel
     public static function with(
         Action|string $action,
         array $profile,
+        ?string $if = null,
         Merge|string|null $merge = null,
         ?string $recipientID = null,
+        ?string $ref = null,
     ): self {
         $self = new self;
 
         $self['action'] = $action;
         $self['profile'] = $profile;
 
+        null !== $if && $self['if'] = $if;
         null !== $merge && $self['merge'] = $merge;
         null !== $recipientID && $self['recipientID'] = $recipientID;
+        null !== $ref && $self['ref'] = $ref;
 
         return $self;
     }
@@ -107,6 +125,17 @@ final class AutomationUpdateProfileStep implements BaseModel
     }
 
     /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    public function withIf(?string $if): self
+    {
+        $self = clone $this;
+        $self['if'] = $if;
+
+        return $self;
+    }
+
+    /**
      * @param Merge|value-of<Merge>|null $merge
      */
     public function withMerge(Merge|string|null $merge): self
@@ -121,6 +150,17 @@ final class AutomationUpdateProfileStep implements BaseModel
     {
         $self = clone $this;
         $self['recipientID'] = $recipientID;
+
+        return $self;
+    }
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    public function withRef(?string $ref): self
+    {
+        $self = clone $this;
+        $self['ref'] = $ref;
 
         return $self;
     }

@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace Courier\Automations\Invoke\InvokeInvokeAdHocParams\Automation\Step;
 
 use Courier\Automations\Invoke\InvokeInvokeAdHocParams\Automation\Step\AutomationInvokeStep\Action;
+use Courier\Core\Attributes\Optional;
 use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-type AutomationInvokeStepShape = array{
- *   action: Action|value-of<Action>, template: string
+ *   action: Action|value-of<Action>,
+ *   template: string,
+ *   if?: string|null,
+ *   ref?: string|null,
  * }
  */
 final class AutomationInvokeStep implements BaseModel
@@ -25,6 +29,18 @@ final class AutomationInvokeStep implements BaseModel
 
     #[Required]
     public string $template;
+
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    #[Optional(nullable: true)]
+    public ?string $if;
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    #[Optional(nullable: true)]
+    public ?string $ref;
 
     /**
      * `new AutomationInvokeStep()` is missing required properties by the API.
@@ -52,12 +68,19 @@ final class AutomationInvokeStep implements BaseModel
      *
      * @param Action|value-of<Action> $action
      */
-    public static function with(Action|string $action, string $template): self
-    {
+    public static function with(
+        Action|string $action,
+        string $template,
+        ?string $if = null,
+        ?string $ref = null,
+    ): self {
         $self = new self;
 
         $self['action'] = $action;
         $self['template'] = $template;
+
+        null !== $if && $self['if'] = $if;
+        null !== $ref && $self['ref'] = $ref;
 
         return $self;
     }
@@ -77,6 +100,28 @@ final class AutomationInvokeStep implements BaseModel
     {
         $self = clone $this;
         $self['template'] = $template;
+
+        return $self;
+    }
+
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    public function withIf(?string $if): self
+    {
+        $self = clone $this;
+        $self['if'] = $if;
+
+        return $self;
+    }
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    public function withRef(?string $ref): self
+    {
+        $self = clone $this;
+        $self['ref'] = $ref;
 
         return $self;
     }

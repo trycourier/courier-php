@@ -5,13 +5,17 @@ declare(strict_types=1);
 namespace Courier\Automations\Invoke\InvokeInvokeAdHocParams\Automation\Step;
 
 use Courier\Automations\Invoke\InvokeInvokeAdHocParams\Automation\Step\AutomationCancelStep\Action;
+use Courier\Core\Attributes\Optional;
 use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 
 /**
  * @phpstan-type AutomationCancelStepShape = array{
- *   action: Action|value-of<Action>, cancelationToken: string
+ *   action: Action|value-of<Action>,
+ *   cancelationToken: string,
+ *   if?: string|null,
+ *   ref?: string|null,
  * }
  */
 final class AutomationCancelStep implements BaseModel
@@ -25,6 +29,18 @@ final class AutomationCancelStep implements BaseModel
 
     #[Required('cancelation_token')]
     public string $cancelationToken;
+
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    #[Optional(nullable: true)]
+    public ?string $if;
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    #[Optional(nullable: true)]
+    public ?string $ref;
 
     /**
      * `new AutomationCancelStep()` is missing required properties by the API.
@@ -54,12 +70,17 @@ final class AutomationCancelStep implements BaseModel
      */
     public static function with(
         Action|string $action,
-        string $cancelationToken
+        string $cancelationToken,
+        ?string $if = null,
+        ?string $ref = null,
     ): self {
         $self = new self;
 
         $self['action'] = $action;
         $self['cancelationToken'] = $cancelationToken;
+
+        null !== $if && $self['if'] = $if;
+        null !== $ref && $self['ref'] = $ref;
 
         return $self;
     }
@@ -79,6 +100,28 @@ final class AutomationCancelStep implements BaseModel
     {
         $self = clone $this;
         $self['cancelationToken'] = $cancelationToken;
+
+        return $self;
+    }
+
+    /**
+     * A boolean expression that decides whether the step runs. It can read the data of earlier steps through their `ref`. Leave it out to always run the step.
+     */
+    public function withIf(?string $if): self
+    {
+        $self = clone $this;
+        $self['if'] = $if;
+
+        return $self;
+    }
+
+    /**
+     * A name for this step, so later steps can read its data.
+     */
+    public function withRef(?string $ref): self
+    {
+        $self = clone $this;
+        $self['ref'] = $ref;
 
         return $self;
     }

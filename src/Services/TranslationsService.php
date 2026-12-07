@@ -59,6 +59,8 @@ final class TranslationsService implements TranslationsContract
      *
      * Uploads the translation strings for one domain and locale. Courier uses them to render localized content for recipients in that locale.
      *
+     * This replaces the whole `.po` file for the locale: any string left out of the body is removed. To add or change one string, retrieve the current file first and send it back with your change.
+     *
      * @param string $locale Path param: The locale you want to retrieve the translations for
      * @param string $domain Path param: The domain you want to retrieve translations for. Only `default` is supported at the moment
      * @param string $body Body param

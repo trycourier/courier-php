@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace Courier;
 
-use Courier\AudienceFilterConfig\Operator;
 use Courier\Core\Attributes\Optional;
-use Courier\Core\Attributes\Required;
 use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 
 /**
- * Filter configuration for audience membership containing an array of filter rules.
+ * The audience's filter: a group of rules (`operator` and `filters`), or a single condition (`operator`, `path` and `value`).
+ *
+ * @phpstan-import-type FilterValueVariants from \Courier\FilterValue
+ * @phpstan-import-type FilterValueShape from \Courier\FilterValue
  *
  * @phpstan-type AudienceFilterConfigShape = array{
- *   filters: list<mixed>, operator?: null|Operator|value-of<Operator>
+ *   filters?: list<mixed>|null,
+ *   operator?: string|null,
+ *   path?: string|null,
+ *   value?: FilterValueShape|null,
  * }
  */
 final class AudienceFilterConfig implements BaseModel
@@ -23,35 +27,33 @@ final class AudienceFilterConfig implements BaseModel
     use SdkModel;
 
     /**
-     * Array of filter rules (single conditions or nested groups).
+     * Array of filter rules (single conditions or nested groups). Used for a group.
      *
-     * @var list<mixed> $filters
+     * @var list<mixed>|null $filters
      */
-    #[Required(list: FilterConfig::class)]
-    public array $filters;
+    #[Optional(list: FilterConfig::class)]
+    public ?array $filters;
 
     /**
-     * The logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead.
-     *
-     * @var value-of<Operator>|null $operator
+     * For a group, the logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead. For a single condition, a comparison operator such as `EQ` or `GT`.
      */
-    #[Optional(enum: Operator::class)]
+    #[Optional]
     public ?string $operator;
 
     /**
-     * `new AudienceFilterConfig()` is missing required properties by the API.
-     *
-     * To enforce required parameters use
-     * ```
-     * AudienceFilterConfig::with(filters: ...)
-     * ```
-     *
-     * Otherwise ensure the following setters are called
-     *
-     * ```
-     * (new AudienceFilterConfig)->withFilters(...)
-     * ```
+     * The attribute path from the user profile to filter on. Used for a single condition.
      */
+    #[Optional]
+    public ?string $path;
+
+    /**
+     * The value to compare against: a string, number or boolean. Send numbers and booleans as JSON numbers and booleans, because `EQ` compares types too, so `"true"` doesn't match `true`. Required for single filter conditions, not used for nested filter groups.
+     *
+     * @var FilterValueVariants|null $value
+     */
+    #[Optional]
+    public string|float|bool|null $value;
+
     public function __construct()
     {
         $this->initialize();
@@ -62,24 +64,27 @@ final class AudienceFilterConfig implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      *
-     * @param list<mixed> $filters
-     * @param Operator|value-of<Operator>|null $operator
+     * @param list<mixed>|null $filters
+     * @param FilterValueShape|null $value
      */
     public static function with(
-        array $filters,
-        Operator|string|null $operator = null
+        ?array $filters = null,
+        ?string $operator = null,
+        ?string $path = null,
+        string|float|bool|null $value = null,
     ): self {
         $self = new self;
 
-        $self['filters'] = $filters;
-
+        null !== $filters && $self['filters'] = $filters;
         null !== $operator && $self['operator'] = $operator;
+        null !== $path && $self['path'] = $path;
+        null !== $value && $self['value'] = $value;
 
         return $self;
     }
 
     /**
-     * Array of filter rules (single conditions or nested groups).
+     * Array of filter rules (single conditions or nested groups). Used for a group.
      *
      * @param list<mixed> $filters
      */
@@ -92,14 +97,36 @@ final class AudienceFilterConfig implements BaseModel
     }
 
     /**
-     * The logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead.
-     *
-     * @param Operator|value-of<Operator> $operator
+     * For a group, the logical operator (AND/OR) combining the rules in `filters`. Required when `filters` contains more than one rule. If omitted, the top-level `operator` field on the request is used instead. For a single condition, a comparison operator such as `EQ` or `GT`.
      */
-    public function withOperator(Operator|string $operator): self
+    public function withOperator(string $operator): self
     {
         $self = clone $this;
         $self['operator'] = $operator;
+
+        return $self;
+    }
+
+    /**
+     * The attribute path from the user profile to filter on. Used for a single condition.
+     */
+    public function withPath(string $path): self
+    {
+        $self = clone $this;
+        $self['path'] = $path;
+
+        return $self;
+    }
+
+    /**
+     * The value to compare against: a string, number or boolean. Send numbers and booleans as JSON numbers and booleans, because `EQ` compares types too, so `"true"` doesn't match `true`. Required for single filter conditions, not used for nested filter groups.
+     *
+     * @param FilterValueShape $value
+     */
+    public function withValue(string|float|bool $value): self
+    {
+        $self = clone $this;
+        $self['value'] = $value;
 
         return $self;
     }
