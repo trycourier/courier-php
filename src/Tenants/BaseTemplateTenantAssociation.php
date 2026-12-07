@@ -12,7 +12,7 @@ use Courier\Core\Contracts\BaseModel;
  * @phpstan-type BaseTemplateTenantAssociationShape = array{
  *   id: string,
  *   createdAt: string,
- *   publishedAt: string,
+ *   publishedAt: string|null,
  *   updatedAt: string,
  *   version: string,
  * }
@@ -35,10 +35,10 @@ final class BaseTemplateTenantAssociation implements BaseModel
     public string $createdAt;
 
     /**
-     * The timestamp at which the template was published.
+     * The timestamp at which the template was published. Null when the template has never been published.
      */
     #[Required('published_at')]
-    public string $publishedAt;
+    public ?string $publishedAt;
 
     /**
      * The timestamp at which the template was last updated.
@@ -47,7 +47,7 @@ final class BaseTemplateTenantAssociation implements BaseModel
     public string $updatedAt;
 
     /**
-     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
+     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. A template that has never been published returns its draft version instead. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      */
     #[Required]
     public string $version;
@@ -86,7 +86,7 @@ final class BaseTemplateTenantAssociation implements BaseModel
     public static function with(
         string $id,
         string $createdAt,
-        string $publishedAt,
+        ?string $publishedAt,
         string $updatedAt,
         string $version,
     ): self {
@@ -124,9 +124,9 @@ final class BaseTemplateTenantAssociation implements BaseModel
     }
 
     /**
-     * The timestamp at which the template was published.
+     * The timestamp at which the template was published. Null when the template has never been published.
      */
-    public function withPublishedAt(string $publishedAt): self
+    public function withPublishedAt(?string $publishedAt): self
     {
         $self = clone $this;
         $self['publishedAt'] = $publishedAt;
@@ -146,7 +146,7 @@ final class BaseTemplateTenantAssociation implements BaseModel
     }
 
     /**
-     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
+     * The template's version. Listing or reading the tenant's templates returns "v0", the published version. A template that has never been published returns its draft version instead. Creating, replacing or publishing returns the version as "v" followed by an ISO 8601 timestamp (e.g., "v2026-11-20T15:04:05.123Z").
      */
     public function withVersion(string $version): self
     {
