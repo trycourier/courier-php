@@ -9,11 +9,10 @@ use Courier\Core\Concerns\SdkModel;
 use Courier\Core\Contracts\BaseModel;
 
 /**
- * The meta element contains information describing the notification that may  be used by a particular channel or provider. One important field is the title  field which will be used as the title for channels that support it.
+ * The meta element contains information describing the notification that may  be used by a particular channel or provider. One important field is the title  field which will be used as the title for channels that support it. Unlike other elements, meta does not support `if`. For a conditional subject, use Handlebars in `title`, for example `{{#if data.isUrgent}}Urgent{{else}}Update{{/if}}`.
  *
  * @phpstan-type ElementalMetaNodeShape = array{
  *   channels?: list<string>|null,
- *   if?: string|null,
  *   loop?: string|null,
  *   ref?: string|null,
  *   title?: string|null,
@@ -29,16 +28,13 @@ final class ElementalMetaNode implements BaseModel
     public ?array $channels;
 
     #[Optional(nullable: true)]
-    public ?string $if;
-
-    #[Optional(nullable: true)]
     public ?string $loop;
 
     #[Optional(nullable: true)]
     public ?string $ref;
 
     /**
-     * The title to be displayed by supported channels. For example, the email subject.
+     * The title to be displayed by supported channels. For example, the email subject. Supports Handlebars, which is how to make it conditional.
      */
     #[Optional(nullable: true)]
     public ?string $title;
@@ -57,7 +53,6 @@ final class ElementalMetaNode implements BaseModel
      */
     public static function with(
         ?array $channels = null,
-        ?string $if = null,
         ?string $loop = null,
         ?string $ref = null,
         ?string $title = null,
@@ -65,7 +60,6 @@ final class ElementalMetaNode implements BaseModel
         $self = new self;
 
         null !== $channels && $self['channels'] = $channels;
-        null !== $if && $self['if'] = $if;
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $title && $self['title'] = $title;
@@ -80,14 +74,6 @@ final class ElementalMetaNode implements BaseModel
     {
         $self = clone $this;
         $self['channels'] = $channels;
-
-        return $self;
-    }
-
-    public function withIf(?string $if): self
-    {
-        $self = clone $this;
-        $self['if'] = $if;
 
         return $self;
     }
@@ -109,7 +95,7 @@ final class ElementalMetaNode implements BaseModel
     }
 
     /**
-     * The title to be displayed by supported channels. For example, the email subject.
+     * The title to be displayed by supported channels. For example, the email subject. Supports Handlebars, which is how to make it conditional.
      */
     public function withTitle(?string $title): self
     {

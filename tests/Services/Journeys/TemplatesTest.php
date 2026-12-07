@@ -304,7 +304,6 @@ final class TemplatesTest extends TestCase
                         'elements' => [
                             [
                                 'channels' => ['string'],
-                                'if' => 'if',
                                 'loop' => 'loop',
                                 'ref' => 'ref',
                                 'title' => 'Welcome!',

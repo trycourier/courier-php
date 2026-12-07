@@ -77,7 +77,6 @@ final class NotificationsTest extends TestCase
                             'elements' => [
                                 [
                                     'channels' => ['string'],
-                                    'if' => 'if',
                                     'loop' => 'loop',
                                     'ref' => 'ref',
                                     'title' => 'Welcome!',
@@ -253,7 +252,6 @@ final class NotificationsTest extends TestCase
                         'elements' => [
                             [
                                 'channels' => ['string'],
-                                'if' => 'if',
                                 'loop' => 'loop',
                                 'ref' => 'ref',
                                 'title' => 'Welcome!',
@@ -449,7 +447,6 @@ final class NotificationsTest extends TestCase
                             'elements' => [
                                 [
                                     'channels' => ['string'],
-                                    'if' => 'if',
                                     'loop' => 'loop',
                                     'ref' => 'ref',
                                     'title' => 'Updated',
