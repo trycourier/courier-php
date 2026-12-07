@@ -92,7 +92,7 @@ final class ListsRawService implements ListsRawContract
     /**
      * @api
      *
-     * Subscribes a user to one or more lists, creating any list that does not yet exist. Optional preferences apply to each subscription.
+     * Subscribes a user to one or more lists, creating any list that does not yet exist. Optional preferences apply to each subscription. For a list the user is already on, the stored subscription preferences are kept, and any preferences you send are merged into them: each notification you include is updated, and the others stay as they are. Returns 409 if a subscription keeps changing while it is being updated.
      *
      * @param string $userID path param: A unique identifier representing the user associated with the requested user profile
      * @param array{
