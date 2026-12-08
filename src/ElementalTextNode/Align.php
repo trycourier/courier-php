@@ -14,4 +14,6 @@ enum Align: string
     case CENTER = 'center';
 
     case RIGHT = 'right';
+
+    case FULL = 'full';
 }
