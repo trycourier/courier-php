@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.5.2](https://github.com/trycourier/courier-php/compare/v8.5.1...v8.5.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **api:** accept full alignment on text elements ([#217](https://github.com/trycourier/courier-php/issues/217)) ([6916b91](https://github.com/trycourier/courier-php/commit/6916b916fec4e44728bb9bf3266fd0180ede7fdc))
+* **api:** match text element fields and list limits to what the API accepts ([#215](https://github.com/trycourier/courier-php/issues/215)) ([7d21d71](https://github.com/trycourier/courier-php/commit/7d21d71520ed4d1e42c058adf3ffb74e008a6f25))
+
 ## [8.5.1](https://github.com/trycourier/courier-php/compare/v8.5.0...v8.5.1) (2026-12-07)
 
 
