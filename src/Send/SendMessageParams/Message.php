@@ -115,6 +115,9 @@ final class Message implements BaseModel
     #[Optional(nullable: true)]
     public ?Routing $routing;
 
+    /**
+     * The template to send: a workspace template's id or alias. To send a tenant's own version of a template, use `tenant/<template_id>` (the word `tenant` is literal) and set the tenant in `context.tenant_id`.
+     */
     #[Optional(nullable: true)]
     public ?string $template;
 
@@ -313,6 +316,9 @@ final class Message implements BaseModel
         return $self;
     }
 
+    /**
+     * The template to send: a workspace template's id or alias. To send a tenant's own version of a template, use `tenant/<template_id>` (the word `tenant` is literal) and set the tenant in `context.tenant_id`.
+     */
     public function withTemplate(?string $template): self
     {
         $self = clone $this;

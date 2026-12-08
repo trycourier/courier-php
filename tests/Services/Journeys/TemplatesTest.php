@@ -86,8 +86,9 @@ final class TemplatesTest extends TestCase
                                     'loop' => 'loop',
                                     'ref' => 'ref',
                                     'align' => 'left',
-                                    'bold' => 'bold',
-                                    'color' => 'color',
+                                    'backgroundColor' => 'background_color',
+                                    'borderColor' => 'border_color',
+                                    'borderSize' => 'border_size',
                                     'content' => 'Welcome!',
                                     'elements' => [
                                         [
@@ -109,7 +110,6 @@ final class TemplatesTest extends TestCase
                                     ],
                                     'fontSize' => 'font_size',
                                     'format' => 'markdown',
-                                    'italic' => 'italic',
                                     'lineHeight' => 'line_height',
                                     'locales' => [
                                         'foo' => [
@@ -121,9 +121,8 @@ final class TemplatesTest extends TestCase
                                             'title' => 'title',
                                         ],
                                     ],
-                                    'strikethrough' => 'strikethrough',
+                                    'padding' => 'padding',
                                     'textStyle' => TextStyle::TEXT,
-                                    'underline' => 'underline',
                                     'type' => 'text',
                                 ],
                             ],
@@ -357,8 +356,9 @@ final class TemplatesTest extends TestCase
                                 'loop' => 'loop',
                                 'ref' => 'ref',
                                 'align' => 'left',
-                                'bold' => 'bold',
-                                'color' => 'color',
+                                'backgroundColor' => 'background_color',
+                                'borderColor' => 'border_color',
+                                'borderSize' => 'border_size',
                                 'content' => 'Hello {{data.name}}.',
                                 'elements' => [
                                     [
@@ -380,7 +380,6 @@ final class TemplatesTest extends TestCase
                                 ],
                                 'fontSize' => 'font_size',
                                 'format' => 'markdown',
-                                'italic' => 'italic',
                                 'lineHeight' => 'line_height',
                                 'locales' => [
                                     'foo' => [
@@ -392,9 +391,8 @@ final class TemplatesTest extends TestCase
                                         'title' => 'title',
                                     ],
                                 ],
-                                'strikethrough' => 'strikethrough',
+                                'padding' => 'padding',
                                 'textStyle' => TextStyle::TEXT,
-                                'underline' => 'underline',
                                 'type' => 'text',
                             ],
                         ],
@@ -535,8 +533,9 @@ final class TemplatesTest extends TestCase
                             'loop' => 'loop',
                             'ref' => 'ref',
                             'align' => 'left',
-                            'bold' => 'bold',
-                            'color' => 'color',
+                            'backgroundColor' => 'background_color',
+                            'borderColor' => 'border_color',
+                            'borderSize' => 'border_size',
                             'content' => 'content',
                             'elements' => [
                                 [
@@ -558,7 +557,6 @@ final class TemplatesTest extends TestCase
                             ],
                             'fontSize' => 'font_size',
                             'format' => 'markdown',
-                            'italic' => 'italic',
                             'lineHeight' => 'line_height',
                             'locales' => [
                                 'foo' => [
@@ -570,9 +568,8 @@ final class TemplatesTest extends TestCase
                                     'title' => 'title',
                                 ],
                             ],
-                            'strikethrough' => 'strikethrough',
+                            'padding' => 'padding',
                             'textStyle' => TextStyle::TEXT,
-                            'underline' => 'underline',
                             'type' => 'text',
                         ],
                     ],

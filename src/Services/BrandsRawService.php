@@ -149,7 +149,7 @@ final class BrandsRawService implements BrandsRawContract
      *
      * Lists the workspace's brands. Every entry carries its name, styling settings, snippets, and published version.
      *
-     * @param array{cursor?: string|null}|BrandListParams $params
+     * @param array{cursor?: string|null, limit?: int}|BrandListParams $params
      * @param RequestOpts|null $requestOptions
      *
      * @return BaseResponse<BrandListResponse>
