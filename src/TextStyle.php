@@ -12,5 +12,7 @@ enum TextStyle: string
 
     case H2 = 'h2';
 
+    case H3 = 'h3';
+
     case SUBTEXT = 'subtext';
 }

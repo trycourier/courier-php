@@ -77,13 +77,15 @@ interface BrandsContract
      * @api
      *
      * @param string|null $cursor a unique identifier that allows for fetching the next set of brands
+     * @param int $limit The number of brands to return per page. Defaults to 100, which is also the maximum.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function list(
         ?string $cursor = null,
-        RequestOptions|array|null $requestOptions = null
+        int $limit = 100,
+        RequestOptions|array|null $requestOptions = null,
     ): BrandListResponse;
 
     /**

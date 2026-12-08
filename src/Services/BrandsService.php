@@ -133,15 +133,17 @@ final class BrandsService implements BrandsContract
      * Lists the workspace's brands. Every entry carries its name, styling settings, snippets, and published version.
      *
      * @param string|null $cursor a unique identifier that allows for fetching the next set of brands
+     * @param int $limit The number of brands to return per page. Defaults to 100, which is also the maximum.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
      */
     public function list(
         ?string $cursor = null,
-        RequestOptions|array|null $requestOptions = null
+        int $limit = 100,
+        RequestOptions|array|null $requestOptions = null,
     ): BrandListResponse {
-        $params = Util::removeNulls(['cursor' => $cursor]);
+        $params = Util::removeNulls(['cursor' => $cursor, 'limit' => $limit]);
 
         // @phpstan-ignore-next-line argument.type
         $response = $this->raw->list(params: $params, requestOptions: $requestOptions);

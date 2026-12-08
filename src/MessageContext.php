@@ -17,7 +17,7 @@ final class MessageContext implements BaseModel
     use SdkModel;
 
     /**
-     * Tenant id used to load brand/default preferences/context.
+     * Tenant id used to load brand/default preferences/context. Also selects the tenant whose template a `tenant/<template_id>` send renders.
      */
     #[Optional('tenant_id', nullable: true)]
     public ?string $tenantID;
@@ -42,7 +42,7 @@ final class MessageContext implements BaseModel
     }
 
     /**
-     * Tenant id used to load brand/default preferences/context.
+     * Tenant id used to load brand/default preferences/context. Also selects the tenant whose template a `tenant/<template_id>` send renders.
      */
     public function withTenantID(?string $tenantID): self
     {

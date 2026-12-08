@@ -17,6 +17,7 @@ use Courier\Core\Contracts\BaseModel;
  * @phpstan-type NotificationListParamsShape = array{
  *   cursor?: string|null,
  *   eventID?: string|null,
+ *   limit?: int|null,
  *   notes?: bool|null,
  *   tags?: string|null,
  * }
@@ -38,6 +39,12 @@ final class NotificationListParams implements BaseModel
      */
     #[Optional]
     public ?string $eventID;
+
+    /**
+     * The number of templates to return per page. Defaults to 25, with a maximum of 100.
+     */
+    #[Optional]
+    public ?int $limit;
 
     /**
      * Include template notes in the response. Only applies to legacy templates.
@@ -64,6 +71,7 @@ final class NotificationListParams implements BaseModel
     public static function with(
         ?string $cursor = null,
         ?string $eventID = null,
+        ?int $limit = null,
         ?bool $notes = null,
         ?string $tags = null,
     ): self {
@@ -71,6 +79,7 @@ final class NotificationListParams implements BaseModel
 
         null !== $cursor && $self['cursor'] = $cursor;
         null !== $eventID && $self['eventID'] = $eventID;
+        null !== $limit && $self['limit'] = $limit;
         null !== $notes && $self['notes'] = $notes;
         null !== $tags && $self['tags'] = $tags;
 
@@ -95,6 +104,17 @@ final class NotificationListParams implements BaseModel
     {
         $self = clone $this;
         $self['eventID'] = $eventID;
+
+        return $self;
+    }
+
+    /**
+     * The number of templates to return per page. Defaults to 25, with a maximum of 100.
+     */
+    public function withLimit(int $limit): self
+    {
+        $self = clone $this;
+        $self['limit'] = $limit;
 
         return $self;
     }

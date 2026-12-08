@@ -14,7 +14,9 @@ use Courier\Core\Contracts\BaseModel;
  *
  * @see Courier\Services\BrandsService::list()
  *
- * @phpstan-type BrandListParamsShape = array{cursor?: string|null}
+ * @phpstan-type BrandListParamsShape = array{
+ *   cursor?: string|null, limit?: int|null
+ * }
  */
 final class BrandListParams implements BaseModel
 {
@@ -28,6 +30,12 @@ final class BrandListParams implements BaseModel
     #[Optional(nullable: true)]
     public ?string $cursor;
 
+    /**
+     * The number of brands to return per page. Defaults to 100, which is also the maximum.
+     */
+    #[Optional]
+    public ?int $limit;
+
     public function __construct()
     {
         $this->initialize();
@@ -38,11 +46,12 @@ final class BrandListParams implements BaseModel
      *
      * You must use named parameters to construct any parameters with a default value.
      */
-    public static function with(?string $cursor = null): self
+    public static function with(?string $cursor = null, ?int $limit = null): self
     {
         $self = new self;
 
         null !== $cursor && $self['cursor'] = $cursor;
+        null !== $limit && $self['limit'] = $limit;
 
         return $self;
     }
@@ -54,6 +63,17 @@ final class BrandListParams implements BaseModel
     {
         $self = clone $this;
         $self['cursor'] = $cursor;
+
+        return $self;
+    }
+
+    /**
+     * The number of brands to return per page. Defaults to 100, which is also the maximum.
+     */
+    public function withLimit(int $limit): self
+    {
+        $self = clone $this;
+        $self['limit'] = $limit;
 
         return $self;
     }

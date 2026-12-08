@@ -22,18 +22,17 @@ use Courier\ElementalTextNode\Format;
  *   loop?: string|null,
  *   ref?: string|null,
  *   align?: null|Align|value-of<Align>,
- *   bold?: string|null,
- *   color?: string|null,
+ *   backgroundColor?: string|null,
+ *   borderColor?: string|null,
+ *   borderSize?: string|null,
  *   content?: string|null,
  *   elements?: list<ElementalTextContent|ElementalTextContentShape>|null,
  *   fontSize?: string|null,
  *   format?: null|Format|value-of<Format>,
- *   italic?: string|null,
  *   lineHeight?: string|null,
  *   locales?: array<string,LocaleItem|LocaleItemShape>|null,
- *   strikethrough?: string|null,
+ *   padding?: string|null,
  *   textStyle?: null|TextStyle|value-of<TextStyle>,
- *   underline?: string|null,
  * }
  */
 final class ElementalTextNode implements BaseModel
@@ -63,16 +62,22 @@ final class ElementalTextNode implements BaseModel
     public ?string $align;
 
     /**
-     * Apply bold to the text.
+     * A background color for the text block. Any valid CSS color value.
      */
-    #[Optional(nullable: true)]
-    public ?string $bold;
+    #[Optional('background_color', nullable: true)]
+    public ?string $backgroundColor;
 
     /**
-     * Specifies the color of text. Can be any valid css color value.
+     * A border color for the text block. Any valid CSS color value.
      */
-    #[Optional(nullable: true)]
-    public ?string $color;
+    #[Optional('border_color', nullable: true)]
+    public ?string $borderColor;
+
+    /**
+     * The border width for the text block, e.g. `1px`.
+     */
+    #[Optional('border_size', nullable: true)]
+    public ?string $borderSize;
 
     /**
      * The text content displayed in the notification. Either this
@@ -100,12 +105,6 @@ final class ElementalTextNode implements BaseModel
     public ?string $format;
 
     /**
-     * Apply italics to the text.
-     */
-    #[Optional(nullable: true)]
-    public ?string $italic;
-
-    /**
      * CSS line height for this text block, as a px value or a unitless multiplier, e.g. `24px` or `1.5`. Email only.
      */
     #[Optional('line_height', nullable: true)]
@@ -120,20 +119,14 @@ final class ElementalTextNode implements BaseModel
     public ?array $locales;
 
     /**
-     * Apply a strike through the text.
+     * CSS padding for the text block, e.g. `8px 16px`.
      */
     #[Optional(nullable: true)]
-    public ?string $strikethrough;
+    public ?string $padding;
 
     /** @var value-of<TextStyle>|null $textStyle */
     #[Optional('text_style', enum: TextStyle::class)]
     public ?string $textStyle;
-
-    /**
-     * Apply an underline to the text.
-     */
-    #[Optional(nullable: true)]
-    public ?string $underline;
 
     public function __construct()
     {
@@ -158,18 +151,17 @@ final class ElementalTextNode implements BaseModel
         ?string $loop = null,
         ?string $ref = null,
         Align|string|null $align = null,
-        ?string $bold = null,
-        ?string $color = null,
+        ?string $backgroundColor = null,
+        ?string $borderColor = null,
+        ?string $borderSize = null,
         ?string $content = null,
         ?array $elements = null,
         ?string $fontSize = null,
         Format|string|null $format = null,
-        ?string $italic = null,
         ?string $lineHeight = null,
         ?array $locales = null,
-        ?string $strikethrough = null,
+        ?string $padding = null,
         TextStyle|string|null $textStyle = null,
-        ?string $underline = null,
     ): self {
         $self = new self;
 
@@ -178,18 +170,17 @@ final class ElementalTextNode implements BaseModel
         null !== $loop && $self['loop'] = $loop;
         null !== $ref && $self['ref'] = $ref;
         null !== $align && $self['align'] = $align;
-        null !== $bold && $self['bold'] = $bold;
-        null !== $color && $self['color'] = $color;
+        null !== $backgroundColor && $self['backgroundColor'] = $backgroundColor;
+        null !== $borderColor && $self['borderColor'] = $borderColor;
+        null !== $borderSize && $self['borderSize'] = $borderSize;
         null !== $content && $self['content'] = $content;
         null !== $elements && $self['elements'] = $elements;
         null !== $fontSize && $self['fontSize'] = $fontSize;
         null !== $format && $self['format'] = $format;
-        null !== $italic && $self['italic'] = $italic;
         null !== $lineHeight && $self['lineHeight'] = $lineHeight;
         null !== $locales && $self['locales'] = $locales;
-        null !== $strikethrough && $self['strikethrough'] = $strikethrough;
+        null !== $padding && $self['padding'] = $padding;
         null !== $textStyle && $self['textStyle'] = $textStyle;
-        null !== $underline && $self['underline'] = $underline;
 
         return $self;
     }
@@ -243,23 +234,34 @@ final class ElementalTextNode implements BaseModel
     }
 
     /**
-     * Apply bold to the text.
+     * A background color for the text block. Any valid CSS color value.
      */
-    public function withBold(?string $bold): self
+    public function withBackgroundColor(?string $backgroundColor): self
     {
         $self = clone $this;
-        $self['bold'] = $bold;
+        $self['backgroundColor'] = $backgroundColor;
 
         return $self;
     }
 
     /**
-     * Specifies the color of text. Can be any valid css color value.
+     * A border color for the text block. Any valid CSS color value.
      */
-    public function withColor(?string $color): self
+    public function withBorderColor(?string $borderColor): self
     {
         $self = clone $this;
-        $self['color'] = $color;
+        $self['borderColor'] = $borderColor;
+
+        return $self;
+    }
+
+    /**
+     * The border width for the text block, e.g. `1px`.
+     */
+    public function withBorderSize(?string $borderSize): self
+    {
+        $self = clone $this;
+        $self['borderSize'] = $borderSize;
 
         return $self;
     }
@@ -312,17 +314,6 @@ final class ElementalTextNode implements BaseModel
     }
 
     /**
-     * Apply italics to the text.
-     */
-    public function withItalic(?string $italic): self
-    {
-        $self = clone $this;
-        $self['italic'] = $italic;
-
-        return $self;
-    }
-
-    /**
      * CSS line height for this text block, as a px value or a unitless multiplier, e.g. `24px` or `1.5`. Email only.
      */
     public function withLineHeight(?string $lineHeight): self
@@ -347,12 +338,12 @@ final class ElementalTextNode implements BaseModel
     }
 
     /**
-     * Apply a strike through the text.
+     * CSS padding for the text block, e.g. `8px 16px`.
      */
-    public function withStrikethrough(?string $strikethrough): self
+    public function withPadding(?string $padding): self
     {
         $self = clone $this;
-        $self['strikethrough'] = $strikethrough;
+        $self['padding'] = $padding;
 
         return $self;
     }
@@ -364,17 +355,6 @@ final class ElementalTextNode implements BaseModel
     {
         $self = clone $this;
         $self['textStyle'] = $textStyle;
-
-        return $self;
-    }
-
-    /**
-     * Apply an underline to the text.
-     */
-    public function withUnderline(?string $underline): self
-    {
-        $self = clone $this;
-        $self['underline'] = $underline;
 
         return $self;
     }

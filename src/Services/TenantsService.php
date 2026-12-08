@@ -129,7 +129,7 @@ final class TenantsService implements TenantsContract
      */
     public function list(
         ?string $cursor = null,
-        ?int $limit = null,
+        ?int $limit = 20,
         ?string $parentTenantID = null,
         RequestOptions|array|null $requestOptions = null,
     ): TenantListResponse {
