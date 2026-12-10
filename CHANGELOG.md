@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.0](https://github.com/trycourier/courier-php/compare/v8.5.2...v8.6.0) (2026-12-10)
+
+
+### Features
+
+* **api:** add background_color to Elemental text runs ([#218](https://github.com/trycourier/courier-php/issues/218)) ([0e8b109](https://github.com/trycourier/courier-php/commit/0e8b109262d596abceb130acb7ece65127198f91))
+
 ## [8.5.2](https://github.com/trycourier/courier-php/compare/v8.5.1...v8.5.2) (2026-12-08)
 
 
