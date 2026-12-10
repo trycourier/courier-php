@@ -16,6 +16,7 @@ use Courier\ElementalTextContent\Type;
  * @phpstan-type ElementalTextContentShape = array{
  *   type: Type|value-of<Type>,
  *   altText?: string|null,
+ *   backgroundColor?: string|null,
  *   bold?: bool|null,
  *   color?: string|null,
  *   content?: string|null,
@@ -44,6 +45,12 @@ final class ElementalTextContent implements BaseModel
      */
     #[Optional('alt_text')]
     public ?string $altText;
+
+    /**
+     * CSS background color behind the run's text, such as `#FFF59D`. Use a hex, `rgb()`, `hsl()`, or named color. Applies to email.
+     */
+    #[Optional('background_color')]
+    public ?string $backgroundColor;
 
     #[Optional]
     public ?bool $bold;
@@ -134,6 +141,7 @@ final class ElementalTextContent implements BaseModel
     public static function with(
         Type|string $type,
         ?string $altText = null,
+        ?string $backgroundColor = null,
         ?bool $bold = null,
         ?string $color = null,
         ?string $content = null,
@@ -152,6 +160,7 @@ final class ElementalTextContent implements BaseModel
         $self['type'] = $type;
 
         null !== $altText && $self['altText'] = $altText;
+        null !== $backgroundColor && $self['backgroundColor'] = $backgroundColor;
         null !== $bold && $self['bold'] = $bold;
         null !== $color && $self['color'] = $color;
         null !== $content && $self['content'] = $content;
@@ -186,6 +195,17 @@ final class ElementalTextContent implements BaseModel
     {
         $self = clone $this;
         $self['altText'] = $altText;
+
+        return $self;
+    }
+
+    /**
+     * CSS background color behind the run's text, such as `#FFF59D`. Use a hex, `rgb()`, `hsl()`, or named color. Applies to email.
+     */
+    public function withBackgroundColor(string $backgroundColor): self
+    {
+        $self = clone $this;
+        $self['backgroundColor'] = $backgroundColor;
 
         return $self;
     }

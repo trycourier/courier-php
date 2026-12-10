@@ -197,6 +197,7 @@ final class TemplatesTest extends TestCase
                                         [
                                             'type' => 'string',
                                             'altText' => 'alt_text',
+                                            'backgroundColor' => 'background_color',
                                             'bold' => true,
                                             'color' => 'color',
                                             'content' => 'content',
