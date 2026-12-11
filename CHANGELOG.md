@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.1](https://github.com/trycourier/courier-php/compare/v8.6.0...v8.6.1) (2026-12-11)
+
+
+### Documentation
+
+* **api:** describe Handlebars variables by content scope on Elemental fields ([#220](https://github.com/trycourier/courier-php/issues/220)) ([dd53bfc](https://github.com/trycourier/courier-php/commit/dd53bfc6f8f09e4b35a340bb1b7449146d10bb9f))
+
 ## [8.6.0](https://github.com/trycourier/courier-php/compare/v8.5.2...v8.6.0) (2026-12-10)
 
 
