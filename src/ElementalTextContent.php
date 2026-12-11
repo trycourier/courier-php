@@ -62,7 +62,7 @@ final class ElementalTextContent implements BaseModel
     public ?string $color;
 
     /**
-     * The run's text. Required for `string` and `link`.
+     * The run's text. Required for `string` and `link`. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     #[Optional]
     public ?string $content;
@@ -86,7 +86,7 @@ final class ElementalTextContent implements BaseModel
     public ?string $highlight;
 
     /**
-     * The URL a `link` (required) or an `img` opens.
+     * The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the same way as `content`.
      */
     #[Optional]
     public ?string $href;
@@ -230,7 +230,7 @@ final class ElementalTextContent implements BaseModel
     }
 
     /**
-     * The run's text. Required for `string` and `link`.
+     * The run's text. Required for `string` and `link`. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     public function withContent(string $content): self
     {
@@ -274,7 +274,7 @@ final class ElementalTextContent implements BaseModel
     }
 
     /**
-     * The URL a `link` (required) or an `img` opens.
+     * The URL a `link` (required) or an `img` opens. Supports Handlebars, resolved the same way as `content`.
      */
     public function withHref(string $href): self
     {

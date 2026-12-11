@@ -45,7 +45,7 @@ final class UnionMember7 implements BaseModel
     public ?string $ref;
 
     /**
-     * Raw HTML string to render inside the notification.
+     * Raw HTML string to render inside the notification. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     #[Required]
     public string $content;
@@ -149,7 +149,7 @@ final class UnionMember7 implements BaseModel
     }
 
     /**
-     * Raw HTML string to render inside the notification.
+     * Raw HTML string to render inside the notification. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     public function withContent(string $content): self
     {

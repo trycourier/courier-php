@@ -80,8 +80,7 @@ final class ElementalTextNode implements BaseModel
     public ?string $borderSize;
 
     /**
-     * The text content displayed in the notification. Either this
-     * field must be specified, or the elements field.
+     * The text content displayed in the notification. Either this field must be specified, or the elements field. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     #[Optional]
     public ?string $content;
@@ -267,8 +266,7 @@ final class ElementalTextNode implements BaseModel
     }
 
     /**
-     * The text content displayed in the notification. Either this
-     * field must be specified, or the elements field.
+     * The text content displayed in the notification. Either this field must be specified, or the elements field. Supports Handlebars. How a variable resolves depends on the content's `scope`. Under `strict`, which every notification template uses, write `{{data.name}}`, `{{profile.email}}`, `{{tenant.name}}`, or `{{$.item.name}}` inside a `loop`, because a bare `{{name}}` renders as an empty string. Under `default`, which inline `message.content` and tenant templates use when `scope` is left out, `{{name}}` reads the send's `data` and `{{data.name}}` renders as an empty string. Block helpers such as `{{#if ...}}` and partials work under both.
      */
     public function withContent(string $content): self
     {
