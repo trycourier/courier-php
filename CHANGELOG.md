@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.2](https://github.com/trycourier/courier-php/compare/v8.6.1...v8.6.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **api:** document the 409 when another save changed the draft [C-23367] ([#222](https://github.com/trycourier/courier-php/issues/222)) ([8a4bc3f](https://github.com/trycourier/courier-php/commit/8a4bc3fcff6d2011ccb7b328d1d7068fcb96f891))
+
 ## [8.6.1](https://github.com/trycourier/courier-php/compare/v8.6.0...v8.6.1) (2026-12-11)
 
 
