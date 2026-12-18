@@ -8,7 +8,7 @@ The Courier PHP SDK provides typed access to the Courier REST API from PHP appli
 composer require trycourier/courier
 ```
 
-The SDK sends requests through a PSR-18 HTTP client. If your project doesn't already have one, install one too (e.g. `composer require guzzlehttp/guzzle`).
+The SDK needs a PSR-18 HTTP client and PSR-17 factories. If your project doesn't have them, install a package that provides both (e.g. `composer require guzzlehttp/guzzle`).
 
 Requires PHP 8.1+.
 
