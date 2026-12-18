@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.6.3](https://github.com/trycourier/courier-php/compare/v8.6.2...v8.6.3) (2026-12-18)
+
+
+### Documentation
+
+* **api:** list GPT-6.3 Astra in JourneyAINode model ids [C-23640] ([#224](https://github.com/trycourier/courier-php/issues/224)) ([c99d737](https://github.com/trycourier/courier-php/commit/c99d7373e4f2716d041912b5b691f1b27da33726))
+* **readme:** fix Composer package name, HTTP client note, requestID ([#226](https://github.com/trycourier/courier-php/issues/226)) ([c831474](https://github.com/trycourier/courier-php/commit/c831474c8418e8246a12235ad0b166ac3845e2c9))
+
 ## [8.6.2](https://github.com/trycourier/courier-php/compare/v8.6.1...v8.6.2) (2026-12-15)
 
 
