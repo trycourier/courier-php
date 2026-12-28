@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.5](https://github.com/trycourier/courier-php/compare/v8.6.4...v8.6.5) (2026-12-28)
+
+
+### Chores
+
+* **api:** regenerate SDK ([#230](https://github.com/trycourier/courier-php/issues/230)) ([9160867](https://github.com/trycourier/courier-php/commit/9160867527e09a5c38bc285da9c3ae8664c7600a))
+
 ## [8.6.4](https://github.com/trycourier/courier-php/compare/v8.6.3...v8.6.4) (2026-12-28)
 
 
