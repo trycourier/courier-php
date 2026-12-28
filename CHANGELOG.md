@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.6](https://github.com/trycourier/courier-php/compare/v8.6.5...v8.6.6) (2026-12-28)
+
+
+### Documentation
+
+* **api:** remove the provider title from the API reference ([#232](https://github.com/trycourier/courier-php/issues/232)) ([379b5df](https://github.com/trycourier/courier-php/commit/379b5dffa26ee5f0a8c5eff17d1a9261fc4b0aed))
+
 ## [8.6.5](https://github.com/trycourier/courier-php/compare/v8.6.4...v8.6.5) (2026-12-28)
 
 
