@@ -51,9 +51,9 @@ final class ProvidersTest extends TestCase
 
         $result = $this->client->providers->create(
             provider: 'sendgrid',
-            alias: 'alias',
+            alias: 'sendgrid-marketing',
             settings: ['api_key' => 'bar'],
-            title: 'Production SendGrid',
+            title: 'title',
             idempotencyKey: 'order-ORD-456-user-123',
             xIdempotencyExpiration: '604800',
         );
@@ -98,9 +98,9 @@ final class ProvidersTest extends TestCase
         $result = $this->client->providers->update(
             'id',
             provider: 'sendgrid',
-            alias: 'alias',
+            alias: 'sendgrid-marketing',
             settings: ['api_key' => 'bar'],
-            title: 'Production SendGrid',
+            title: 'title',
         );
 
         // @phpstan-ignore-next-line method.alreadyNarrowedType
@@ -143,7 +143,7 @@ final class ProvidersTest extends TestCase
         $result = $this->client->providers->patch(
             'id',
             patch: [
-                ['op' => 'replace', 'path' => '/title'],
+                ['op' => 'replace', 'path' => '/alias'],
                 ['op' => 'replace', 'path' => '/settings/api_key'],
             ],
         );
@@ -164,9 +164,9 @@ final class ProvidersTest extends TestCase
             patch: [
                 [
                     'op' => 'replace',
-                    'path' => '/title',
+                    'path' => '/alias',
                     'from' => 'from',
-                    'value' => 'Production SendGrid',
+                    'value' => 'sendgrid-marketing',
                 ],
                 [
                     'op' => 'replace',

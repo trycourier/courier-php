@@ -84,7 +84,7 @@ final class ProvidersRawService implements ProvidersRawContract
     /**
      * @api
      *
-     * Returns one configured provider by id, including its channel, provider key, alias, title, and current settings.
+     * Returns one configured provider by id, including its channel, provider key, alias, and current settings.
      *
      * @param string $id a unique identifier of the provider configuration
      * @param RequestOpts|null $requestOptions
@@ -203,7 +203,7 @@ final class ProvidersRawService implements ProvidersRawContract
     /**
      * @api
      *
-     * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps every field the operations don't touch. Paths address the provider as it is returned: /title, /alias and /settings/<key>. The operations apply in order, and if one fails, nothing is saved.
+     * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps every field the operations don't touch. Paths address the provider as it is returned: /alias and /settings/<key>. The operations apply in order, and if one fails, nothing is saved.
      *
      * @param string $id a unique identifier of the provider configuration to update
      * @param array{patch: list<Patch|PatchShape>}|ProviderPatchParams $params

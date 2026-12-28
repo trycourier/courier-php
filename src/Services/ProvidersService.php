@@ -85,7 +85,7 @@ final class ProvidersService implements ProvidersContract
     /**
      * @api
      *
-     * Returns one configured provider by id, including its channel, provider key, alias, title, and current settings.
+     * Returns one configured provider by id, including its channel, provider key, alias, and current settings.
      *
      * @param string $id a unique identifier of the provider configuration
      * @param RequestOpts|null $requestOptions
@@ -184,10 +184,10 @@ final class ProvidersService implements ProvidersContract
     /**
      * @api
      *
-     * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps every field the operations don't touch. Paths address the provider as it is returned: /title, /alias and /settings/<key>. The operations apply in order, and if one fails, nothing is saved.
+     * Applies JSON Patch (RFC 6902) operations to a provider configuration and keeps every field the operations don't touch. Paths address the provider as it is returned: /alias and /settings/<key>. The operations apply in order, and if one fails, nothing is saved.
      *
      * @param string $id a unique identifier of the provider configuration to update
-     * @param list<Patch|PatchShape> $patch Operations to apply, in order. Paths address the provider as it is returned: `/title`, `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys, including nested paths such as `/settings/rate_limit/rate`. If any operation fails, for example a `test`, nothing is saved and the request returns a 400. The result can't change `provider`, remove `title`, or add other top-level fields. Removing `/alias` clears it.
+     * @param list<Patch|PatchShape> $patch Operations to apply, in order. Paths address the provider as it is returned: `/alias`, `/provider`, and `/settings/<key>` with the snake_case setting keys, including nested paths such as `/settings/rate_limit/rate`. If any operation fails, for example a `test`, nothing is saved and the request returns a 400. The result can't change `provider` or add other top-level fields. Removing `/alias` clears it.
      * @param RequestOpts|null $requestOptions
      *
      * @throws APIException
