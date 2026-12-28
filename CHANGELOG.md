@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.6.4](https://github.com/trycourier/courier-php/compare/v8.6.3...v8.6.4) (2026-12-28)
+
+
+### Chores
+
+* **deps:** security audit fixes ([#228](https://github.com/trycourier/courier-php/issues/228)) ([33e7c81](https://github.com/trycourier/courier-php/commit/33e7c81cbeee77c2751298deb680a2b22bc63b83))
+
 ## [8.6.3](https://github.com/trycourier/courier-php/compare/v8.6.2...v8.6.3) (2026-12-18)
 
 
