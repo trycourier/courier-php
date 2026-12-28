@@ -1,0 +1,11 @@
+# PHPStan settings for the README code blocks (see check.php). The blocks are
+# analysed against the SDK's own types, so a wrong method name, an unknown
+# named argument, a wrong response property or a misspelled array key fails.
+parameters:
+    level: 5
+    phpVersion:
+        min: 80100
+        max: 80499
+
+rules:
+    - ReadmeExamples\UnknownArrayKeyRule
